@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Veloura - Handheld Bag</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <style>
+        .product-nav {
+            background: var(--camel);
+            display: flex;
+            justify-content: center;
+            border-bottom: 2px solid rgba(109,58,60,0.15);
+            position: sticky;
+            top: 57px;
+            z-index: 50;
+        }
+        .product-nav a {
+            padding: 14px 36px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--boho);
+            text-decoration: none;
+            text-transform: uppercase;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+        .product-nav a:hover { color: var(--roast); border-bottom-color: var(--gold); }
+
+        .product-divider {
+            text-align: center;
+            padding: 48px 0 0;
+            background: #f0ebe3;
+        }
+        .product-divider .num {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .product-divider h2 {
+            font-size: 13px;
+            letter-spacing: 5px;
+            color: var(--boho);
+            font-weight: 400;
+        }
+
+        .pd-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--camel);
+            border-top: 1px solid rgba(109,58,60,0.12);
+            margin-top: 20px;
+        }
+
+        .pd-gallery {
+            position: sticky;
+            top: 105px;
+            height: calc(100vh - 105px);
+            display: flex;
+            flex-direction: column;
+            background: #f5f0ea;
+        }
+        .pd-main-image {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pd-main-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .pd-main-image:hover img { transform: scale(1.04); }
+        .pd-gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(40,11,15,0.6);
+            border: none;
+            color: var(--camel);
+            width: 36px; height: 36px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            z-index: 5;
+        }
+        .pd-gallery-nav:hover { background: var(--gold); color: var(--roast); }
+        .pd-gallery-nav.prev { left: 14px; }
+        .pd-gallery-nav.next { right: 14px; }
+        .pd-thumbnails {
+            display: flex;
+            gap: 8px;
+            padding: 12px 16px;
+            background: #ede8e0;
+            overflow-x: auto;
+        }
+        .pd-thumb {
+            width: 64px; height: 64px; object-fit: cover;
+            cursor: pointer; border: 2px solid transparent;
+            flex-shrink: 0; transition: border-color 0.2s; opacity: 0.7;
+        }
+        .pd-thumb.active, .pd-thumb:hover { border-color: var(--gold); opacity: 1; }
+
+        .pd-info {
+            padding: 48px 52px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background: var(--camel);
+        }
+        .pd-category-label { font-size: 11px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+        .pd-badge { display: inline-block; padding: 4px 12px; background: var(--rubine); color: var(--camel); font-size: 10px; letter-spacing: 2px; margin-bottom: 16px; }
+        .pd-title { font-size: 26px; letter-spacing: 2px; color: var(--roast); margin-bottom: 12px; line-height: 1.3; }
+        .pd-price { font-size: 22px; color: var(--rubine); letter-spacing: 1px; margin-bottom: 6px; font-weight: 700; }
+        .pd-atome { font-size: 13px; color: var(--boho); margin-bottom: 28px; }
+        .pd-atome strong { color: var(--roast); }
+        .pd-divider { width: 100%; height: 1px; background: rgba(109,58,60,0.2); margin: 20px 0; }
+
+        .pd-option-label { font-size: 12px; letter-spacing: 1.5px; color: var(--roast); margin-bottom: 12px; }
+        .pd-option-label span { color: var(--gold); font-weight: 600; }
+
+        .pd-colours { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+        .pd-colour-btn {
+            width: 32px; height: 32px; border-radius: 50%;
+            border: 2px solid transparent; cursor: pointer;
+            transition: all 0.2s ease; position: relative;
+        }
+        .pd-colour-btn:hover, .pd-colour-btn.active { border-color: var(--gold); transform: scale(1.15); }
+        .pd-colour-btn::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid transparent; transition: border-color 0.2s; }
+        .pd-colour-btn.active::after { border-color: var(--gold); }
+
+        .pd-sizes { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+        .pd-size-btn {
+            padding: 10px 22px; border: 1px solid var(--boho);
+            background: transparent; color: var(--roast); font-size: 13px;
+            letter-spacing: 0.5px; cursor: pointer; transition: all 0.2s ease; font-family: inherit;
+        }
+        .pd-size-btn:hover { border-color: var(--gold); background: rgba(184,146,74,0.1); }
+        .pd-size-btn.active { background: var(--roast); color: var(--camel); border-color: var(--roast); }
+        .pd-size-btn.unavailable { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+
+        .pd-cta-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+        .pd-btn-cart {
+            width: 100%; padding: 16px; background: var(--roast); color: var(--camel);
+            border: none; font-size: 13px; letter-spacing: 3px; cursor: pointer;
+            transition: background 0.3s ease; font-family: inherit;
+        }
+        .pd-btn-cart:hover { background: var(--tamarind); }
+        .pd-btn-wishlist {
+            width: 100%; padding: 14px; background: transparent; color: var(--roast);
+            border: 1px solid var(--boho); font-size: 13px; letter-spacing: 2px;
+            cursor: pointer; transition: all 0.3s ease; font-family: inherit;
+        }
+        .pd-btn-wishlist:hover { border-color: var(--gold); color: var(--gold); }
+
+        .pd-shipping-note { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--boho); margin-top: -12px; margin-bottom: 24px; }
+
+        .pd-tabs { border-bottom: 1px solid rgba(109,58,60,0.2); display: flex; gap: 0; margin-bottom: 24px; flex-wrap: wrap; }
+        .pd-tab-btn {
+            padding: 10px 0; margin-right: 24px; background: none; border: none;
+            font-size: 13px; letter-spacing: 0.5px; color: var(--boho); cursor: pointer;
+            position: relative; font-family: inherit; transition: color 0.2s;
+        }
+        .pd-tab-btn::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.2s ease; }
+        .pd-tab-btn.active, .pd-tab-btn:hover { color: var(--roast); }
+        .pd-tab-btn.active::after { width: 100%; }
+        .pd-tab-content { display: none; }
+        .pd-tab-content.active { display: block; }
+        .pd-tab-content p { font-size: 14px; line-height: 1.8; color: var(--tamarind); margin-bottom: 14px; }
+        .pd-tab-content ul { padding-left: 18px; list-style: disc; }
+        .pd-tab-content ul li { font-size: 13px; color: var(--tamarind); margin-bottom: 6px; line-height: 1.6; }
+
+        .product-section-gap {
+            height: 2px;
+            background: linear-gradient(to right, transparent, rgba(184,146,74,0.35), transparent);
+        }
+
+        @media (max-width: 900px) {
+            .pd-layout { grid-template-columns: 1fr; }
+            .pd-gallery { position: relative; top: 0; height: 60vw; min-height: 320px; }
+            .pd-info { padding: 32px 24px; }
+            .product-nav a { padding: 12px 16px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-logo">VELOURA</div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="dropdown">
+    <a href="discover.html" class="dropdown-toggle">Discover Us &#9662;</a>
+    <div class="dropdown-menu">
+        <div class="dropdown-group">
+            <a href="discover.html#about">About Veloura</a>
+            <a href="discover.html#mission">Mission &amp; Vision</a>
+            <a href="discover.html#story">Our Story</a>
+            <a href="group.html">Our Team</a>
+        </div>
+    </div>
+</div>
+        <div class="dropdown">
+            <a href="product.html" class="dropdown-toggle">Product &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="bag.html" class="dropdown-heading">Bags</a>
+                    <a href="shoulder.html">Shoulder Bag</a>
+                    <a href="handheld.html">Handheld</a>
+                </div>
+                <div class="dropdown-group">
+                    <a href="shoes.html" class="dropdown-heading">Shoes</a>
+                    <a href="sneakers.html">Sneakers</a>
+                    <a href="heels.html">Heels</a>
+                </div>
+            </div>
+        </div>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="cart.html" class="cart-icon">&#128722; <span class="cart-count" id="navCartCount">0</span></a>
+    </div>
+</nav>
+
+<section class="page-banner">
+    <span class="section-label">VELOURA COLLECTION</span>
+    <h1>HANDHELD BAG</h1>
+    <p>Structured, polished, and purposeful — bags that make a statement</p>
+</section>
+
+<nav class="product-nav">
+    <a href="#maria">Maria</a>
+    <a href="#ariana">Ariana</a>
+    <a href="#cassy">Cassy</a>
+</nav>
+
+<!-- ═══ PRODUCT 1: MARIA ═══ -->
+<div class="product-divider" id="maria">
+    <span class="num">01</span>
+    <h2>MARIA</h2>
+</div>
+<div class="pd-layout">
+    <div class="pd-gallery">
+        <div class="pd-main-image">
+            <img id="maria-mainImg" src="images/maria1.jpg" alt="Maria Handheld Bag" />
+            <button class="pd-gallery-nav prev" onclick="changeSlide('maria',-1)">&#8249;</button>
+            <button class="pd-gallery-nav next" onclick="changeSlide('maria',1)">&#8250;</button>
+        </div>
+        <div class="pd-thumbnails">
+            <img class="pd-thumb active" src="images/maria1.jpg" alt="Front" onclick="setThumb('maria',this,'images/maria1.jpg')" />
+            <img class="pd-thumb" src="images/maria2.jpg" alt="Side" onclick="setThumb('maria',this,'images/maria2.jpg')" />
+        </div>
+    </div>
+    <div class="pd-info">
+        <div class="pd-category-label">HANDHELD / VELOURA</div>
+        <span class="pd-badge">NEW ARRIVAL</span>
+        <h1 class="pd-title">MARIA HANDHELD BAG</h1>
+        <div class="pd-price">RM79.00</div>
+        <div class="pd-divider"></div>
+        <div class="pd-option-label">Colour &nbsp;<span id="maria-colourName">Maroon</span></div>
+        <div class="pd-colours">
+            <button class="pd-colour-btn active" style="background:#6B2737;" title="Maroon" onclick="selectColour('maria',this,'Maroon','images/maria1.jpg')"></button>
+            <button class="pd-colour-btn" style="background:#3B2314;" title="Brown" onclick="selectColour('maria',this,'Brown','images/maria2.jpg')"></button>
+        </div>
+        <div class="pd-cta-group">
+            <button class="pd-btn-cart" onclick="addToCart(this)">ADD TO CART</button>
+            <button class="pd-btn-wishlist">&#9825; &nbsp;ADD TO WISHLIST</button>
+        </div>
+        <div class="pd-shipping-note">&#128666; &nbsp;Free shipping on orders above RM200</div>
+        <div class="pd-divider"></div>
+        <div class="pd-tabs">
+            <button class="pd-tab-btn active" onclick="switchTab(this,'maria-details')">Details</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'maria-care')">Info &amp; Care</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'maria-shipping')">Shipping</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'maria-returns')">Returns</button>
+        </div>
+        <div id="maria-details" class="pd-tab-content active">
+            <p>The Maria Handheld Bag is a study in structured elegance. With its clean boxy silhouette and top handle carry, it transitions effortlessly from desk to dinner.</p>
+            <p>Crafted from smooth vegan leather with a gold-tone clasp closure, Maria is built to hold its shape while carrying your essentials in quiet luxury.</p>
+            <ul>
+                <li>Vegan leather exterior</li>
+                <li>Gold-tone metal clasp closure</li>
+                <li>Interior zip pocket + 2 slip pockets</li>
+                <li>Detachable crossbody strap included</li>
+                <li>Dimensions (M): 26 × 18 × 10 cm</li>
+            </ul>
+        </div>
+        <div id="maria-care" class="pd-tab-content">
+            <ul>
+                <li>Wipe clean with a soft, dry cloth after each use</li>
+                <li>Avoid prolonged exposure to moisture or direct sunlight</li>
+                <li>Store in the dust bag provided when not in use</li>
+                <li>Use a vegan leather conditioner to keep the material supple</li>
+                <li>Do not machine wash or submerge in water</li>
+            </ul>
+        </div>
+        <div id="maria-shipping" class="pd-tab-content">
+            <p>Standard delivery within Peninsular Malaysia takes 3 – 5 working days. East Malaysia may take 5 – 8 working days.</p>
+            <ul>
+                <li>Free shipping on orders above RM200</li>
+                <li>Standard: RM8 (Peninsular) / RM15 (East Malaysia)</li>
+                <li>Orders placed before 12 PM dispatched same business day</li>
+            </ul>
+        </div>
+        <div id="maria-returns" class="pd-tab-content">
+            <p>We accept returns within 14 days of delivery, provided the item is unused and in original packaging.</p>
+            <ul>
+                <li>Items marked Final Sale are non-returnable</li>
+                <li>Contact returns@veloura.my to initiate a return</li>
+                <li>Refunds processed within 7 – 10 business days</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="product-section-gap"></div>
+
+<!-- ═══ PRODUCT 2: ARIANA ═══ -->
+<div class="product-divider" id="ariana">
+    <span class="num">02</span>
+    <h2>ARIANA</h2>
+</div>
+<div class="pd-layout">
+    <div class="pd-gallery">
+        <div class="pd-main-image">
+            <img id="ariana-mainImg" src="images/ariana1.jpg" alt="Ariana Handheld Bag" />
+            <button class="pd-gallery-nav prev" onclick="changeSlide('ariana',-1)">&#8249;</button>
+            <button class="pd-gallery-nav next" onclick="changeSlide('ariana',1)">&#8250;</button>
+        </div>
+        <div class="pd-thumbnails">
+            <img class="pd-thumb active" src="images/ariana1.jpg" alt="Front" onclick="setThumb('ariana',this,'images/ariana1.jpg')" />
+            <img class="pd-thumb" src="images/ariana2.jpg" alt="Side" onclick="setThumb('ariana',this,'images/ariana2.jpg')" />
+        </div>
+    </div>
+    <div class="pd-info">
+        <div class="pd-category-label">HANDHELD / VELOURA</div>
+        <span class="pd-badge">BESTSELLER</span>
+        <h1 class="pd-title">ARIANA HANDHELD BAG</h1>
+        <div class="pd-price">RM89.00</div>
+        <div class="pd-divider"></div>
+        <div class="pd-option-label">Colour &nbsp;<span id="ariana-colourName">White</span></div>
+        <div class="pd-colours">
+            <button class="pd-colour-btn active" style="background:#F5F0EA; border: 2px solid #ccc;" title="White" onclick="selectColour('ariana',this,'White','images/ariana1.jpg')"></button>
+            <button class="pd-colour-btn" style="background:#3B2314;" title="Brown" onclick="selectColour('ariana',this,'Brown','images/ariana2.jpg')"></button>
+        </div>
+        <div class="pd-cta-group">
+            <button class="pd-btn-cart" onclick="addToCart(this)">ADD TO CART</button>
+            <button class="pd-btn-wishlist">&#9825; &nbsp;ADD TO WISHLIST</button>
+        </div>
+        <div class="pd-shipping-note">&#128666; &nbsp;Free shipping on orders above RM200</div>
+        <div class="pd-divider"></div>
+        <div class="pd-tabs">
+            <button class="pd-tab-btn active" onclick="switchTab(this,'ariana-details')">Details</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'ariana-care')">Info &amp; Care</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'ariana-shipping')">Shipping</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'ariana-returns')">Returns</button>
+        </div>
+        <div id="ariana-details" class="pd-tab-content active">
+            <p>The Ariana Handheld Bag combines a soft-structured body with refined hardware detailing. Its crescent shape and single rolled top handle give it a distinct silhouette that stands apart.</p>
+            <p>Lined in silky fabric with a central zip closure, Ariana is as functional as she is beautiful — a go-to piece for any occasion.</p>
+            <ul>
+                <li>Vegan suede-effect exterior</li>
+                <li>Single rolled leather top handle</li>
+                <li>Magnetic snap + internal zip closure</li>
+                <li>Fabric lining with slip pocket</li>
+                <li>Dimensions (M): 30 × 20 × 8 cm</li>
+            </ul>
+        </div>
+        <div id="ariana-care" class="pd-tab-content">
+            <ul>
+                <li>Brush gently with a soft suede brush to maintain texture</li>
+                <li>Avoid contact with water and oils</li>
+                <li>Store in the dust bag provided when not in use</li>
+                <li>Do not machine wash or submerge in water</li>
+            </ul>
+        </div>
+        <div id="ariana-shipping" class="pd-tab-content">
+            <p>Standard delivery within Peninsular Malaysia takes 3 – 5 working days. East Malaysia may take 5 – 8 working days.</p>
+            <ul>
+                <li>Free shipping on orders above RM200</li>
+                <li>Standard: RM8 (Peninsular) / RM15 (East Malaysia)</li>
+                <li>Orders placed before 12 PM dispatched same business day</li>
+            </ul>
+        </div>
+        <div id="ariana-returns" class="pd-tab-content">
+            <p>We accept returns within 14 days of delivery, provided the item is unused and in original packaging.</p>
+            <ul>
+                <li>Items marked Final Sale are non-returnable</li>
+                <li>Contact returns@veloura.my to initiate a return</li>
+                <li>Refunds processed within 7 – 10 business days</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="product-section-gap"></div>
+
+<!-- ═══ PRODUCT 3: CASSY (ganti Jane) ═══ -->
+<div class="product-divider" id="cassy">
+    <span class="num">03</span>
+    <h2>CASSY</h2>
+</div>
+<div class="pd-layout">
+    <div class="pd-gallery">
+        <div class="pd-main-image">
+            <img id="cassy-mainImg" src="images/cassy1.jpg" alt="Cassy Handheld Bag" />
+            <button class="pd-gallery-nav prev" onclick="changeSlide('cassy',-1)">&#8249;</button>
+            <button class="pd-gallery-nav next" onclick="changeSlide('cassy',1)">&#8250;</button>
+        </div>
+        <div class="pd-thumbnails">
+            <img class="pd-thumb active" src="images/cassy1.jpg" alt="Front" onclick="setThumb('cassy',this,'images/cassy1.jpg')" />
+            <img class="pd-thumb" src="images/cassy2.jpg" alt="Side" onclick="setThumb('cassy',this,'images/cassy2.jpg')" />
+        </div>
+    </div>
+    <div class="pd-info">
+        <div class="pd-category-label">HANDHELD / VELOURA</div>
+        <span class="pd-badge">LIMITED</span>
+        <h1 class="pd-title">CASSY HANDHELD BAG</h1>
+        <div class="pd-price">RM75.00</div>
+        <div class="pd-divider"></div>
+        <div class="pd-option-label">Colour &nbsp;<span id="cassy-colourName">White</span></div>
+        <div class="pd-colours">
+            <button class="pd-colour-btn active" style="background:#F5F0EA; border: 2px solid #ccc;" title="White" onclick="selectColour('cassy',this,'White','images/cassy1.jpg')"></button>
+            <button class="pd-colour-btn" style="background:#3D1F0F;" title="Chocolate" onclick="selectColour('cassy',this,'Chocolate','images/cassy2.jpg')"></button>
+        </div>
+        <div class="pd-cta-group">
+            <button class="pd-btn-cart" onclick="addToCart(this)">ADD TO CART</button>
+            <button class="pd-btn-wishlist">&#9825; &nbsp;ADD TO WISHLIST</button>
+        </div>
+        <div class="pd-shipping-note">&#128666; &nbsp;Free shipping on orders above RM200</div>
+        <div class="pd-divider"></div>
+        <div class="pd-tabs">
+            <button class="pd-tab-btn active" onclick="switchTab(this,'cassy-details')">Details</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'cassy-care')">Info &amp; Care</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'cassy-shipping')">Shipping</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'cassy-returns')">Returns</button>
+        </div>
+        <div id="cassy-details" class="pd-tab-content active">
+            <p>Cassy is the everyday companion you never knew you needed. Its relaxed trapeze shape and ruched top handle bring a touch of artisan warmth to any outfit.</p>
+            <p>Compact yet surprisingly spacious inside, Cassy features a zip-top closure and a sleek interior to keep your essentials perfectly in place.</p>
+            <ul>
+                <li>Pebbled vegan leather exterior</li>
+                <li>Ruched top handle with gold-tone hardware</li>
+                <li>Detachable crossbody strap included</li>
+                <li>Zip-top closure</li>
+                <li>Interior: 1 zip pocket + card slots</li>
+                <li>Dimensions (S): 22 × 15 × 9 cm</li>
+            </ul>
+        </div>
+        <div id="cassy-care" class="pd-tab-content">
+            <ul>
+                <li>Wipe clean with a soft, dry cloth after each use</li>
+                <li>Avoid prolonged exposure to moisture or direct sunlight</li>
+                <li>Store in the dust bag provided when not in use</li>
+                <li>Do not machine wash or submerge in water</li>
+            </ul>
+        </div>
+        <div id="cassy-shipping" class="pd-tab-content">
+            <p>Standard delivery within Peninsular Malaysia takes 3 – 5 working days. East Malaysia may take 5 – 8 working days.</p>
+            <ul>
+                <li>Free shipping on orders above RM200</li>
+                <li>Standard: RM8 (Peninsular) / RM15 (East Malaysia)</li>
+                <li>Orders placed before 12 PM dispatched same business day</li>
+            </ul>
+        </div>
+        <div id="cassy-returns" class="pd-tab-content">
+            <p>We accept returns within 14 days of delivery, provided the item is unused and in original packaging.</p>
+            <ul>
+                <li>Items marked Final Sale are non-returnable</li>
+                <li>Contact returns@veloura.my to initiate a return</li>
+                <li>Refunds processed within 7 – 10 business days</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover Us</a>
+        <a href="product.html">Product</a>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="footer-col">
+        <h4>CUSTOMER SERVICE</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+        <h4>ABOUT</h4>
+        <a href="discover.html#story">Our Story</a>
+        <a href="group.html">Our Team</a>
+    </div>
+    <div class="footer-col">
+        <h4>FOLLOW US</h4>
+        <a href="https://www.instagram.com/veloura_0fficixal?igsh=MXNzbzZ3d2x5OW8zOQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@veloura_0fficixal?_r=1&amp;_t=ZS-97FjYYXjdno" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://youtube.com/@veloureofficial-s3d?si=jYcmh6d1OnVxv0ld" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+    <div class="footer-col">
+        <h4>OPERATION HOURS</h4>
+        <p>Monday &#8211; Friday: 9:00 AM &#8211; 12:30 AM</p>
+        <p>Saturday &#8211; Sunday: 10:00 AM &#8211; 1:00 AM</p>
+        <p>Public Holidays: 11:00 AM &#8211; 8:00 PM</p>
+        <p id="storeStatus" class="store-status">Checking status...</p>
+    </div>
+</footer>
+
+<script>
+    var thumbState = { maria: 0, ariana: 0, cassy: 0 };
+
+    function setThumb(product, el, src) {
+        var wrap = el.closest('.pd-gallery');
+        wrap.querySelectorAll('.pd-thumb').forEach(function(t){ t.classList.remove('active'); });
+        el.classList.add('active');
+        document.getElementById(product + '-mainImg').src = src;
+        var thumbs = Array.from(wrap.querySelectorAll('.pd-thumb'));
+        thumbState[product] = thumbs.indexOf(el);
+    }
+
+    function changeSlide(product, dir) {
+        var wrap = document.getElementById(product + '-mainImg').closest('.pd-gallery');
+        var thumbs = Array.from(wrap.querySelectorAll('.pd-thumb'));
+        thumbState[product] = (thumbState[product] + dir + thumbs.length) % thumbs.length;
+        setThumb(product, thumbs[thumbState[product]], thumbs[thumbState[product]].src);
+    }
+
+    var colourImages = {
+        'maria':  { 'Maroon':    ['images/maria1.jpg',  'images/maria2.jpg'],  'Brown':     ['images/maria2.jpg',  'images/maria1.jpg']  },
+        'ariana': { 'White':     ['images/ariana1.jpg', 'images/ariana2.jpg'], 'Brown':     ['images/ariana2.jpg', 'images/ariana1.jpg'] },
+        'cassy':  { 'White':     ['images/cassy1.jpg',  'images/cassy2.jpg'],  'Chocolate': ['images/cassy2.jpg',  'images/cassy1.jpg']  }
+    };
+
+    function selectColour(product, btn, name, imgSrc) {
+        // Tukar active button
+        btn.closest('.pd-colours').querySelectorAll('.pd-colour-btn').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+
+        // Update label nama warna
+        document.getElementById(product + '-colourName').textContent = name;
+
+        // Ambil senarai imej untuk warna ini
+        var imgs = (colourImages[product] && colourImages[product][name]) ? colourImages[product][name] : [imgSrc];
+
+        // Update gambar utama
+        document.getElementById(product + '-mainImg').src = imgs[0];
+
+        // Update thumbnails
+        var wrap = document.getElementById(product + '-mainImg').closest('.pd-gallery');
+        var thumbs = Array.from(wrap.querySelectorAll('.pd-thumb'));
+        thumbs.forEach(function(thumb, i) {
+            var newSrc = imgs[i] || imgs[0];
+            thumb.src = newSrc;
+            (function(t, s){ t.onclick = function() { setThumb(product, t, s); }; })(thumb, newSrc);
+            thumb.classList.remove('active');
+        });
+        thumbs[0].classList.add('active');
+        thumbState[product] = 0;
+    }
+
+    function selectSize(btn) {
+        btn.closest('.pd-sizes').querySelectorAll('.pd-size-btn').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+    }
+
+    function switchTab(btn, tabId) {
+        var tabWrap = btn.closest('.pd-info');
+        tabWrap.querySelectorAll('.pd-tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        tabWrap.querySelectorAll('.pd-tab-content').forEach(function(c){ c.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+    }
+
+    function getCart() {
+        try { return JSON.parse(localStorage.getItem('veloura_cart')) || []; } catch(e) { return []; }
+    }
+    function saveCart(cart) {
+        localStorage.setItem('veloura_cart', JSON.stringify(cart));
+    }
+    function updateCartCount() {
+        var cart = getCart();
+        var total = cart.reduce(function(sum, item) { return sum + item.qty; }, 0);
+        var countEl = document.getElementById('navCartCount');
+        if (countEl) countEl.textContent = total;
+    }
+
+    function addToCart(btn) {
+        var infoDiv = btn.closest('.pd-info');
+        var productName = infoDiv.querySelector('.pd-title').textContent.trim();
+        var priceText = infoDiv.querySelector('.pd-price').textContent.trim();
+        var price = parseFloat(priceText.replace('RM', '').replace(',', ''));
+        var selectedColour = infoDiv.querySelector('[id$="-colourName"]').textContent.trim();
+        var size = '';
+        var image = btn.closest('.pd-layout').querySelector('.pd-main-image img').src;
+
+        var cart = getCart();
+        var existing = cart.find(function(item) {
+            return item.name === productName && item.colour === selectedColour && item.size === size;
+        });
+
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            cart.push({ name: productName, price: price, colour: selectedColour, size: size, image: image, qty: 1 });
+        }
+
+        saveCart(cart);
+        updateCartCount();
+
+        var original = btn.textContent;
+        btn.textContent = '✓ ADDED TO CART';
+        btn.style.background = '#3a6b3a';
+        setTimeout(function() { btn.textContent = original; btn.style.background = ''; }, 2000);
+    }
+
+    updateCartCount();
+</script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Veloura - Checkout</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <style>
+        /* ── NAVBAR LOGO (sama macam index.html) ── */
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .nav-logo-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #c6a96c;
+            flex-shrink: 0;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .nav-logo-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #f5f0ea;
+        }
+
+        /* ── CHECKOUT STYLES ── */
+        .checkout-section {
+            max-width: 1100px;
+            margin: 48px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 40px;
+        }
+        .checkout-title {
+            font-size: 11px; letter-spacing: 4px;
+            color: var(--gold, #b8924a); text-transform: uppercase; margin-bottom: 6px;
+        }
+        .checkout-heading {
+            font-size: 28px; letter-spacing: 2px;
+            color: var(--roast, #280b0f); margin-bottom: 32px;
+        }
+        .checkout-steps { display: flex; gap: 0; margin-bottom: 36px; }
+        .step {
+            flex: 1; text-align: center; padding: 12px 0;
+            font-size: 11px; letter-spacing: 2px; color: #b0a090;
+            border-bottom: 2px solid #ddd; position: relative;
+        }
+        .step.active { color: var(--roast, #280b0f); border-bottom-color: var(--gold, #b8924a); font-weight: 600; }
+        .step.done { color: var(--gold, #b8924a); border-bottom-color: var(--gold, #b8924a); }
+
+        .form-section-label {
+            font-size: 11px; letter-spacing: 3px;
+            color: var(--gold, #b8924a); text-transform: uppercase; margin: 28px 0 16px;
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .form-row.full { grid-template-columns: 1fr; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-size: 11px; letter-spacing: 1.5px; color: var(--roast, #280b0f); text-transform: uppercase; }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 14px;
+            border: 1px solid rgba(109,58,60,0.3);
+            background: #faf8f4;
+            font-size: 14px;
+            color: var(--roast, #280b0f);
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: var(--gold, #b8924a); }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+
+        .payment-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+        .payment-option {
+            display: flex; align-items: center; gap: 14px;
+            padding: 14px 18px; border: 1px solid rgba(109,58,60,0.25);
+            cursor: pointer; transition: border-color 0.2s; background: #faf8f4;
+        }
+        .payment-option.selected { border-color: var(--gold, #b8924a); background: #f5f0ea; }
+        .payment-option input[type="radio"] { accent-color: var(--gold, #b8924a); }
+        .payment-option-label { font-size: 13px; color: var(--roast, #280b0f); letter-spacing: 0.5px; }
+        .payment-option-sub { font-size: 11px; color: var(--boho, #6d3a3c); }
+
+        .btn-place-order {
+            width: 100%; padding: 16px;
+            background: var(--roast, #280b0f); color: #f5f0ea;
+            border: none; font-size: 12px; letter-spacing: 3px;
+            cursor: pointer; margin-top: 28px; transition: background 0.3s;
+            font-family: inherit;
+        }
+        .btn-place-order:hover { background: #6d3a3c; }
+
+        .order-summary-panel {
+            background: #f5f0ea; padding: 28px 24px;
+            height: fit-content; position: sticky; top: 80px;
+        }
+        .summary-title {
+            font-size: 11px; letter-spacing: 3px;
+            color: var(--gold, #b8924a); text-transform: uppercase; margin-bottom: 20px;
+        }
+        .summary-item {
+            display: flex; gap: 14px; align-items: center;
+            margin-bottom: 16px; padding-bottom: 16px;
+            border-bottom: 1px solid rgba(109,58,60,0.1);
+        }
+        .summary-item img { width: 56px; height: 56px; object-fit: cover; background: #ede8e0; flex-shrink: 0; }
+        .summary-item-info { flex: 1; }
+        .summary-item-name { font-size: 12px; color: var(--roast, #280b0f); letter-spacing: 0.5px; margin-bottom: 3px; }
+        .summary-item-meta { font-size: 11px; color: var(--boho, #6d3a3c); }
+        .summary-item-price { font-size: 13px; color: var(--rubine, #8B3A3A); font-weight: 600; white-space: nowrap; }
+        .summary-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--tamarind, #3d1a1c); margin-bottom: 10px; }
+        .summary-row.total {
+            font-size: 16px; font-weight: 700; color: var(--roast, #280b0f);
+            border-top: 1px solid rgba(109,58,60,0.2);
+            padding-top: 14px; margin-top: 6px;
+        }
+
+        .order-confirmed {
+            display: none; text-align: center;
+            max-width: 560px; margin: 80px auto; padding: 0 24px;
+        }
+        .confirmed-icon { font-size: 56px; margin-bottom: 16px; }
+        .confirmed-title { font-size: 24px; letter-spacing: 3px; color: var(--roast, #280b0f); margin-bottom: 12px; }
+        .confirmed-sub { font-size: 14px; color: var(--boho, #6d3a3c); line-height: 1.8; margin-bottom: 8px; }
+        .confirmed-orderid { font-size: 13px; color: var(--gold, #b8924a); letter-spacing: 2px; margin: 20px 0 32px; }
+        .btn-back-shop {
+            display: inline-block; padding: 14px 40px;
+            background: var(--roast, #280b0f); color: #f5f0ea;
+            text-decoration: none; font-size: 12px; letter-spacing: 3px; transition: background 0.3s;
+        }
+        .btn-back-shop:hover { background: #6d3a3c; }
+
+        @media (max-width: 768px) {
+            .checkout-section { grid-template-columns: 1fr; }
+            .order-summary-panel { position: static; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR — ikut standard index.html (ada logo bulat) -->
+<nav class="navbar">
+    <div class="nav-logo">
+        <div class="nav-logo-circle">
+            <img src="images/logoveloura.jpg" alt="Veloura Logo" />
+        </div>
+        <span class="nav-logo-text">VELOURA</span>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="dropdown">
+            <a href="discover.html" class="dropdown-toggle">Discover Us &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="discover.html#about">About Veloura</a>
+                    <a href="discover.html#mission">Mission &amp; Vision</a>
+                    <a href="discover.html#story">Our Story</a>
+                    <a href="group.html">Our Team</a>
+                </div>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="product.html" class="dropdown-toggle">Product &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="bag.html" class="dropdown-heading">Bags</a>
+                    <a href="shoulder-bag.html">Shoulder Bag</a>
+                    <a href="handheld.html">Handheld</a>
+                </div>
+                <div class="dropdown-group">
+                    <a href="shoes.html" class="dropdown-heading">Shoes</a>
+                    <a href="sneakers.html">Sneakers</a>
+                    <a href="heels.html">Heels</a>
+                </div>
+            </div>
+        </div>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="cart.html" class="cart-icon">&#128722; <span class="cart-count" id="navCartCount">0</span></a>
+    </div>
+</nav>
+
+<!-- CHECKOUT FORM -->
+<div id="checkoutView">
+    <div class="checkout-section">
+        <div class="checkout-left">
+            <p class="checkout-title">SECURE CHECKOUT</p>
+            <h1 class="checkout-heading">YOUR DETAILS</h1>
+
+            <div class="checkout-steps">
+                <div class="step active">01 &nbsp; DETAILS</div>
+                <div class="step">02 &nbsp; PAYMENT</div>
+                <div class="step">03 &nbsp; CONFIRM</div>
+            </div>
+
+            <p class="form-section-label">Contact Information</p>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>First Name *</label>
+                    <input type="text" id="firstName" placeholder="e.g. Aisyah" />
+                </div>
+                <div class="form-group">
+                    <label>Last Name *</label>
+                    <input type="text" id="lastName" placeholder="e.g. Rahman" />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="email" placeholder="aisyah@email.com" />
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="phone" placeholder="01X-XXXXXXXX" />
+                </div>
+            </div>
+
+            <p class="form-section-label">Shipping Address</p>
+            <div class="form-row full">
+                <div class="form-group">
+                    <label>Address Line 1 *</label>
+                    <input type="text" id="addr1" placeholder="No. 12, Jalan Bahagia" />
+                </div>
+            </div>
+            <div class="form-row full">
+                <div class="form-group">
+                    <label>Address Line 2</label>
+                    <input type="text" id="addr2" placeholder="Taman Indah (optional)" />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Postcode *</label>
+                    <input type="text" id="postcode" placeholder="50000" />
+                </div>
+                <div class="form-group">
+                    <label>City *</label>
+                    <input type="text" id="city" placeholder="Kuala Lumpur" />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>State *</label>
+                    <select id="state">
+                        <option value="">Select state</option>
+                        <option>Johor</option><option>Kedah</option><option>Kelantan</option>
+                        <option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option>
+                        <option>Perak</option><option>Perlis</option><option>Pulau Pinang</option>
+                        <option>Sabah</option><option>Sarawak</option><option>Selangor</option>
+                        <option>Terengganu</option><option>W.P. Kuala Lumpur</option>
+                        <option>W.P. Labuan</option><option>W.P. Putrajaya</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Country</label>
+                    <input type="text" value="Malaysia" readonly style="opacity:0.6;" />
+                </div>
+            </div>
+            <div class="form-row full">
+                <div class="form-group">
+                    <label>Order Notes (optional)</label>
+                    <textarea id="notes" placeholder="Any special instructions for your order..."></textarea>
+                </div>
+            </div>
+
+            <p class="form-section-label">Payment Method</p>
+            <div class="payment-options" id="paymentOptions">
+                <label class="payment-option selected" onclick="selectPayment(this)">
+                    <input type="radio" name="payment" value="online_banking" checked />
+                    <div>
+                        <div class="payment-option-label">Online Banking (FPX)</div>
+                        <div class="payment-option-sub">Maybank2u, CIMB Clicks, RHB Now &amp; more</div>
+                    </div>
+                </label>
+                <label class="payment-option" onclick="selectPayment(this)">
+                    <input type="radio" name="payment" value="card" />
+                    <div>
+                        <div class="payment-option-label">Credit / Debit Card</div>
+                        <div class="payment-option-sub">Visa, Mastercard</div>
+                    </div>
+                </label>
+                <label class="payment-option" onclick="selectPayment(this)">
+                    <input type="radio" name="payment" value="atome" />
+                    <div>
+                        <div class="payment-option-label">Atome &nbsp;&#9651;</div>
+                        <div class="payment-option-sub">Split into 3 interest-free payments</div>
+                    </div>
+                </label>
+                <label class="payment-option" onclick="selectPayment(this)">
+                    <input type="radio" name="payment" value="cod" />
+                    <div>
+                        <div class="payment-option-label">Cash on Delivery</div>
+                        <div class="payment-option-sub">Pay when your order arrives</div>
+                    </div>
+                </label>
+            </div>
+
+            <p id="formError" style="color:#8B3A3A;font-size:13px;display:none;">Please fill in all required fields.</p>
+            <button class="btn-place-order" onclick="placeOrder()">PLACE ORDER</button>
+        </div>
+
+        <!-- Order Summary Panel -->
+        <div class="order-summary-panel">
+            <p class="summary-title">Your Order</p>
+            <div id="summaryItems"></div>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="coSubtotal">RM0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span id="coShipping">RM8.00</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total</span>
+                <span id="coTotal">RM0.00</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ORDER CONFIRMED -->
+<div class="order-confirmed" id="confirmedView">
+    <div class="confirmed-icon">&#10003;</div>
+    <h2 class="confirmed-title">ORDER PLACED!</h2>
+    <p class="confirmed-sub">Thank you for shopping with Veloura.<br />Your order has been received and is being processed.</p>
+    <p class="confirmed-sub">A confirmation will be sent to your email shortly.</p>
+    <p class="confirmed-orderid" id="confirmedOrderId"></p>
+    <a href="product.html" class="btn-back-shop" onclick="clearCart()">CONTINUE SHOPPING</a>
+</div>
+
+<!-- FOOTER — exact sama macam index.html -->
+<footer class="site-footer">
+    <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover Us</a>
+        <a href="product.html">Product</a>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="footer-col">
+        <h4>CUSTOMER SERVICE</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+        <h4>ABOUT</h4>
+        <a href="discover.html#story">Our Story</a>
+        <a href="group.html">Our Team</a>
+    </div>
+    <div class="footer-col">
+        <h4>FOLLOW US</h4>
+        <a href="https://www.instagram.com/veloura_0fficixal?igsh=MXNzbzZ3d2x5OW8zOQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@veloura_0fficixal?_r=1&amp;_t=ZS-97FjYYXjdno" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://youtube.com/@veloureofficial-s3d?si=jYcmh6d1OnVxv0ld" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+    <div class="footer-col">
+        <h4>OPERATION HOURS</h4>
+        <p>Monday &#8211; Friday: 9:00 AM &#8211; 12:30 AM</p>
+        <p>Saturday &#8211; Sunday: 10:00 AM &#8211; 1:00 AM</p>
+        <p>Public Holidays: 11:00 AM &#8211; 8:00 PM</p>
+        <p id="storeStatus" class="store-status">Checking status...</p>
+    </div>
+</footer>
+
+<script>
+    function getCart() {
+        try { return JSON.parse(localStorage.getItem('veloura_cart')) || []; } catch(e) { return []; }
+    }
+    function saveCart(cart) { localStorage.setItem('veloura_cart', JSON.stringify(cart)); }
+    function clearCart() { localStorage.removeItem('veloura_cart'); }
+
+    function updateNavCount() {
+        var cart = getCart();
+        var total = cart.reduce(function(s,i){ return s + i.qty; }, 0);
+        var el = document.getElementById('navCartCount');
+        if (el) el.textContent = total;
+    }
+
+    function renderSummary() {
+        var cart = getCart();
+        var summaryEl = document.getElementById('summaryItems');
+        summaryEl.innerHTML = '';
+        var subtotal = 0;
+        cart.forEach(function(item) {
+            subtotal += item.price * item.qty;
+            var d = document.createElement('div');
+            d.className = 'summary-item';
+            d.innerHTML =
+                '<img src="' + (item.image || 'images/placeholder.jpg') + '" alt="' + item.name + '" />' +
+                '<div class="summary-item-info">' +
+                    '<div class="summary-item-name">' + item.name + ' &times;' + item.qty + '</div>' +
+                    '<div class="summary-item-meta">' + (item.colour || '') + (item.size ? ' / ' + item.size : '') + '</div>' +
+                '</div>' +
+                '<div class="summary-item-price">RM' + (item.price * item.qty).toFixed(2) + '</div>';
+            summaryEl.appendChild(d);
+        });
+        var shipping = subtotal >= 200 ? 0 : 8;
+        document.getElementById('coSubtotal').textContent = 'RM' + subtotal.toFixed(2);
+        document.getElementById('coShipping').textContent = shipping === 0 ? 'FREE' : 'RM' + shipping.toFixed(2);
+        document.getElementById('coTotal').textContent = 'RM' + (subtotal + shipping).toFixed(2);
+    }
+
+    function selectPayment(label) {
+        document.querySelectorAll('.payment-option').forEach(function(l){ l.classList.remove('selected'); });
+        label.classList.add('selected');
+    }
+
+    function placeOrder() {
+        var required = ['firstName','lastName','email','phone','addr1','postcode','city','state'];
+        var ok = true;
+        required.forEach(function(id) {
+            var el = document.getElementById(id);
+            if (!el.value.trim()) { el.style.borderColor = '#8B3A3A'; ok = false; }
+            else { el.style.borderColor = ''; }
+        });
+        if (!ok) { document.getElementById('formError').style.display = 'block'; return; }
+        document.getElementById('formError').style.display = 'none';
+
+        var orderId = 'VLR-' + Date.now().toString().slice(-6).toUpperCase();
+        document.getElementById('confirmedOrderId').textContent = 'Order ID: ' + orderId;
+
+        document.getElementById('checkoutView').style.display = 'none';
+        document.getElementById('confirmedView').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        clearCart();
+        updateNavCount();
+    }
+
+    renderSummary();
+    updateNavCount();
+
+    /* ── STORE STATUS (sama macam index.html) ── */
+    function updateStoreStatus() {
+        var now = new Date();
+        var day = now.getDay();
+        var hours = now.getHours();
+        var minutes = now.getMinutes();
+        var currentTime = hours + (minutes / 60);
+
+        if (hours < 2) { currentTime = currentTime + 24; }
+
+        var openTime, closeTime;
+        if (day === 0 || day === 6) {
+            openTime = 10; closeTime = 25;
+        } else {
+            openTime = 9; closeTime = 24.5;
+        }
+
+        var statusEl = document.getElementById('storeStatus');
+        var isOpen = currentTime >= openTime && currentTime < closeTime;
+        if (statusEl) {
+            if (isOpen) { statusEl.textContent = 'OPEN NOW'; statusEl.className = 'store-status open'; }
+            else { statusEl.textContent = 'CLOSED NOW'; statusEl.className = 'store-status closed'; }
+        }
+    }
+
+    updateStoreStatus();
+    setInterval(updateStoreStatus, 60000);
+</script>
+</body>
+</html>

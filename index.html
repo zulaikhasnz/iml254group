@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="index,follow" />
+    <meta name="keywords" content="Veloura, fashion, bags, shoes, accessories, online store" />
+    <meta name="description" content="Veloura - Premium fashion bags, shoes and accessories" />
+    <meta name="author" content="Group Project IML254" />
+    <title>Veloura - Home</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <style type="text/css">
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .nav-logo-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #c6a96c;
+            flex-shrink: 0;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .nav-logo-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #f5f0ea;
+        }
+        .category-slider-wrap { position: relative; overflow: hidden; }
+        .category-track { display: flex; transition: transform 0.5s ease; }
+        .category-track .category-card { flex-shrink: 0; overflow: hidden; }
+        .category-slider-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(40,11,15,0.55); border: none; color: #f5f0ea;
+            width: 40px; height: 40px; font-size: 18px; cursor: pointer;
+            z-index: 10; transition: background 0.2s;
+        }
+        .category-slider-btn:hover { background: rgba(40,11,15,0.85); }
+        .category-slider-btn.prev { left: 12px; }
+        .category-slider-btn.next { right: 12px; }
+        .category-dots { text-align: center; padding: 12px 0 4px; }
+        .category-dots span {
+            display: inline-block; width: 8px; height: 8px;
+            border-radius: 50%; background: #c6b39a; margin: 0 4px;
+            cursor: pointer; transition: background 0.2s;
+        }
+        .category-dots span.active { background: #6d3a3c; }
+    </style>
+</head>
+<body id="i0bs">
+
+<nav class="navbar">
+    <div class="nav-logo">
+        <div class="nav-logo-circle">
+            <img src="images/logoveloura.jpg" alt="Veloura Logo" />
+        </div>
+        <span class="nav-logo-text">VELOURA</span>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="dropdown">
+            <a href="discover.html" class="dropdown-toggle">Discover Us &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="discover.html#about">About Veloura</a>
+                    <a href="discover.html#mission">Mission &amp; Vision</a>
+                    <a href="discover.html#story">Our Story</a>
+                    <a href="group.html">Our Team</a>
+                </div>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="product.html" class="dropdown-toggle">Product &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="bag.html" class="dropdown-heading">Bags</a>
+                    <a href="shoulder.html">Shoulder Bag</a>
+                    <a href="handheld.html">Handheld</a>
+                </div>
+                <div class="dropdown-group">
+                    <a href="shoes.html" class="dropdown-heading">Shoes</a>
+                    <a href="sneakers.html">Sneakers</a>
+                    <a href="heels.html">Heels</a>
+                </div>
+            </div>
+        </div>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="cart.html" class="cart-icon">&#128722; <span class="cart-count" id="navCartCount">0</span></a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-overlay">
+        <h1>NEW SEASON ARRIVALS</h1>
+        <p>Discover the latest collection</p>
+        <a href="product.html" class="btn-shop">SHOP NOW</a>
+    </div>
+</section>
+
+<section class="slider">
+    <div id="sliderTrack" class="slider-track">
+        <div class="slide">
+            <img src="images/headerveloura.jpg" alt="Elegant Bags" />
+        </div>
+        <div class="slide">
+            <video id="heroVideo" muted loop playsinline controls>
+                <source src="images/homepage.mp4" type="video/mp4" />
+            </video>
+        </div>
+    </div>
+    <button type="button" id="prevBtn" class="slider-btn prev">&#10094;</button>
+    <button type="button" id="nextBtn" class="slider-btn next">&#10095;</button>
+</section>
+
+<section class="home-promo-grid">
+    <a href="mix-match.html" class="home-promo-card">
+        <img src="images/postermixmatch.jpg" alt="Mix and Match Promotion" />
+        <div class="home-promo-overlay">
+            <span class="section-label">VELOURA STYLE</span>
+            <h3>MIX &amp; MATCH</h3>
+            <p>Pair your bag with the perfect shoes, unlock a bundle price</p>
+        </div>
+    </a>
+    <a href="promotions.html#anniversary" class="home-promo-card">
+        <img src="images/anniversarry1.jpg" alt="Anniversary Promotion" />
+        <div class="home-promo-overlay">
+            <span class="section-label">LIMITED TIME</span>
+            <h3>ANNIVERSARY SALE</h3>
+            <p>Celebrate with us, exclusive prices this week only</p>
+        </div>
+    </a>
+</section>
+
+<section class="features">
+    <div class="features-header">
+        <span class="section-label">WHY VELOURA</span>
+        <h2>What Made Us Special</h2>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">&#10022;</div>
+            <h3>Premium Craftsmanship</h3>
+            <p>Every piece is carefully crafted using quality materials built to last beyond a single season.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#10022;</div>
+            <h3>Timeless Design</h3>
+            <p>Classic silhouettes reimagined for the modern woman, versatile pieces that never go out of style.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#10022;</div>
+            <h3>Affordable Luxury</h3>
+            <p>Elevated fashion without the elevated price tag, so quality is never out of reach.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#10022;</div>
+            <h3>Sustainable Practice</h3>
+            <p>We are committed to conscious sourcing and reducing our footprint, one collection at a time.</p>
+        </div>
+    </div>
+</section>
+
+<section class="category-slider-wrap">
+    <div id="categoryTrack" class="category-track">
+        <div class="category-card">
+            <img src="images/ariana1.jpg" alt="Handbags" />
+            <p>HANDBAGS</p>
+        </div>
+        <div class="category-card">
+            <img src="images/celeste2.jpg" alt="Heels" />
+            <p>HEELS</p>
+        </div>
+        <div class="category-card">
+            <img src="images/horizon1.jpg" alt="Sneakers" />
+            <p>SNEAKERS</p>
+        </div>
+        <div class="category-card">
+            <img src="images/gabriella1.jpg" alt="Shouldebag" />
+            <p>SHOULDER</p>
+        </div>
+    </div>
+    <button type="button" class="category-slider-btn prev" id="catPrev">&#10094;</button>
+    <button type="button" class="category-slider-btn next" id="catNext">&#10095;</button>
+    <div class="category-dots" id="catDots"></div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover Us</a>
+        <a href="product.html">Product</a>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="footer-col">
+        <h4>CUSTOMER SERVICE</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+        <h4>ABOUT</h4>
+        <a href="discover.html#story">Our Story</a>
+        <a href="group.html">Our Team</a>
+    </div>
+    <div class="footer-col">
+        <h4>FOLLOW US</h4>
+        <a href="https://www.instagram.com/veloura_0fficixal?igsh=MXNzbzZ3d2x5OW8zOQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@veloura_0fficixal?_r=1&amp;_t=ZS-97FjYYXjdno" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://youtube.com/@veloureofficial-s3d?si=jYcmh6d1OnVxv0ld" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+    <div class="footer-col">
+        <h4>OPERATION HOURS</h4>
+        <p>Monday &#8211; Friday: 9:00 AM &#8211; 12:30 AM</p>
+        <p>Saturday &#8211; Sunday: 10:00 AM &#8211; 1:00 AM</p>
+        <p>Public Holidays: 11:00 AM &#8211; 8:00 PM</p>
+        <p id="storeStatus" class="store-status">Checking status...</p>
+    </div>
+</footer>
+
+<!-- CLOSED MODAL -->
+<div id="closedModal" class="modal-overlay">
+    <div class="modal-box">
+        <h3>We're Currently Closed</h3>
+        <p>Thank you for visiting Veloura! Our store is closed at the moment.</p>
+        <p class="modal-hours">We'll be back during our operating hours:</p>
+        <!-- UPDATED: New operating hours in modal -->
+        <p>Mon&#8211;Fri: 9AM&#8211;12:30AM &#160;|&#160; Sat&#8211;Sun: 10AM&#8211;1:00AM</p>
+        <button type="button" id="closeModalBtn" class="btn-modal-close">Continue Browsing</button>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+/* ── MAIN HERO SLIDER (image + video) ── */
+var currentSlide = 0;
+var slides = document.querySelectorAll('.slide');
+var heroVideo = document.getElementById('heroVideo');
+var autoTimer = null;
+
+function goToSlide(index) {
+    currentSlide = (index + slides.length) % slides.length;
+    document.getElementById('sliderTrack').style.transform =
+        'translateX(' + (-currentSlide * 100) + '%)';
+    if (currentSlide === 1 && heroVideo) {
+        heroVideo.muted = false;
+        heroVideo.currentTime = 0;
+        heroVideo.play();
+        clearTimeout(autoTimer);
+        heroVideo.onended = function() { goToSlide(currentSlide + 1); };
+    } else {
+        if (heroVideo) { heroVideo.pause(); heroVideo.onended = null; }
+        clearTimeout(autoTimer);
+        autoTimer = setTimeout(function() { goToSlide(currentSlide + 1); }, 5000);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    var prevBtn = document.getElementById('prevBtn');
+    var nextBtn = document.getElementById('nextBtn');
+    if (prevBtn) prevBtn.addEventListener('click', function() { goToSlide(currentSlide - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function() { goToSlide(currentSlide + 1); });
+    goToSlide(0);
+});
+
+/* ── CATEGORY PHOTO SLIDER ── */
+var catIndex = 0;
+var catCards = document.querySelectorAll('#categoryTrack .category-card');
+var catTotal = catCards.length;
+
+function getVisible() {
+    return window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 4;
+}
+
+function setupCat() {
+    var catVisible = getVisible();
+    var w = (100 / catVisible);
+    catCards.forEach(function(c) { c.style.minWidth = w + '%'; c.style.maxWidth = w + '%'; });
+    catMax = catTotal - catVisible;
+    if (catIndex > catMax) catIndex = catMax;
+    buildCatDots();
+    moveCat(0);
+}
+
+var catMax = catTotal - 4;
+
+function buildCatDots() {
+    var dotsEl = document.getElementById('catDots');
+    dotsEl.innerHTML = '';
+    for (var i = 0; i <= catMax; i++) {
+        var d = document.createElement('span');
+        if (i === catIndex) d.className = 'active';
+        (function(idx) {
+            d.addEventListener('click', function() { catIndex = idx; moveCat(0); });
+        })(i);
+        dotsEl.appendChild(d);
+    }
+}
+
+function updateCatDots() {
+    var dots = document.querySelectorAll('#catDots span');
+    dots.forEach(function(d, i) { d.className = i === catIndex ? 'active' : ''; });
+}
+
+function moveCat(dir) {
+    catIndex += dir;
+    if (catIndex < 0) catIndex = 0;
+    if (catIndex > catMax) catIndex = catMax;
+    var catVisible = getVisible();
+    var pct = (catIndex / catTotal) * 100;
+    document.getElementById('categoryTrack').style.transform = 'translateX(-' + pct + '%)';
+    updateCatDots();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    setupCat();
+    var cp = document.getElementById('catPrev');
+    var cn = document.getElementById('catNext');
+    if (cp) cp.addEventListener('click', function() { moveCat(-1); });
+    if (cn) cn.addEventListener('click', function() { moveCat(1); });
+    setInterval(function() { moveCat(catIndex >= catMax ? -catMax : 1); }, 4000);
+    window.addEventListener('resize', setupCat);
+});
+/* ── STORE STATUS & MODAL ── */
+/* UPDATED: New closing times - Mon-Fri until 12:30AM (24.5), Sat-Sun until 1:00AM (25) */
+function updateStoreStatus() {
+    var now = new Date();
+    var day = now.getDay();
+    var hours = now.getHours();
+    var minutes = now.getMinutes();
+    var currentTime = hours + (minutes / 60);
+
+    // Adjust for past-midnight hours (0:00 - 1:30 AM treated as 24.0 - 25.5)
+    if (hours < 2) { currentTime = currentTime + 24; }
+
+    var openTime, closeTime;
+    if (day === 0 || day === 6) {
+        // Saturday & Sunday: 10AM - 1:00AM (25.0)
+        openTime = 10; closeTime = 25;
+    } else {
+        // Monday - Friday: 9AM - 12:30AM (24.5)
+        openTime = 9; closeTime = 24.5;
+    }
+
+    var statusEl = document.getElementById('storeStatus');
+    var isOpen = currentTime >= openTime && currentTime < closeTime;
+    if (statusEl) {
+        if (isOpen) { statusEl.textContent = 'OPEN NOW'; statusEl.className = 'store-status open'; }
+        else { statusEl.textContent = 'CLOSED NOW'; statusEl.className = 'store-status closed'; }
+    }
+    return isOpen;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    var isOpen = updateStoreStatus();
+    var modal = document.getElementById('closedModal');
+    var closeBtn = document.getElementById('closeModalBtn');
+    if (!isOpen && modal) { modal.className = modal.className + ' show'; }
+    if (closeBtn && modal) {
+        closeBtn.addEventListener('click', function() {
+            modal.className = modal.className.replace(' show', '');
+        });
+    }
+    setInterval(updateStoreStatus, 60000);
+});
+
+</script>
+
+</body>
+</html>

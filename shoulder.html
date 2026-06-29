@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Veloura - Shoulder Bag</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <style>
+        .product-nav {
+            background: var(--camel);
+            display: flex;
+            justify-content: center;
+            border-bottom: 2px solid rgba(109,58,60,0.15);
+            position: sticky;
+            top: 57px;
+            z-index: 50;
+        }
+        .product-nav a {
+            padding: 14px 36px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--boho);
+            text-decoration: none;
+            text-transform: uppercase;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+        .product-nav a:hover { color: var(--roast); border-bottom-color: var(--gold); }
+
+        .product-divider {
+            text-align: center;
+            padding: 48px 0 0;
+            background: #f0ebe3;
+        }
+        .product-divider .num {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .product-divider h2 {
+            font-size: 13px;
+            letter-spacing: 5px;
+            color: var(--boho);
+            font-weight: 400;
+        }
+
+        .pd-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--camel);
+            border-top: 1px solid rgba(109,58,60,0.12);
+            margin-top: 20px;
+        }
+
+        .pd-gallery {
+            position: sticky;
+            top: 105px;
+            height: calc(100vh - 105px);
+            display: flex;
+            flex-direction: column;
+            background: #f5f0ea;
+        }
+        .pd-main-image {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pd-main-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        #vion-mainImg { object-fit: contain; background: #f5f0ea; }
+        .pd-main-image:hover img { transform: scale(1.04); }
+        .pd-gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(40,11,15,0.6);
+            border: none;
+            color: var(--camel);
+            width: 36px; height: 36px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            z-index: 5;
+        }
+        .pd-gallery-nav:hover { background: var(--gold); color: var(--roast); }
+        .pd-gallery-nav.prev { left: 14px; }
+        .pd-gallery-nav.next { right: 14px; }
+        .pd-thumbnails { display: flex; gap: 8px; padding: 12px 16px; background: #ede8e0; overflow-x: auto; }
+        .pd-thumb {
+            width: 64px; height: 64px; object-fit: cover;
+            cursor: pointer; border: 2px solid transparent;
+            flex-shrink: 0; transition: border-color 0.2s; opacity: 0.7;
+        }
+        .pd-thumb.active, .pd-thumb:hover { border-color: var(--gold); opacity: 1; }
+
+        .pd-info {
+            padding: 48px 52px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background: var(--camel);
+        }
+        .pd-category-label { font-size: 11px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+        .pd-badge { display: inline-block; padding: 4px 12px; background: var(--rubine); color: var(--camel); font-size: 10px; letter-spacing: 2px; margin-bottom: 16px; }
+        .pd-title { font-size: 26px; letter-spacing: 2px; color: var(--roast); margin-bottom: 12px; line-height: 1.3; }
+        .pd-price { font-size: 22px; color: var(--rubine); letter-spacing: 1px; margin-bottom: 6px; font-weight: 700; }
+        .pd-divider { width: 100%; height: 1px; background: rgba(109,58,60,0.2); margin: 20px 0; }
+
+        .pd-option-label { font-size: 12px; letter-spacing: 1.5px; color: var(--roast); margin-bottom: 12px; }
+        .pd-option-label span { color: var(--gold); font-weight: 600; }
+
+        .pd-colours { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+        .pd-colour-btn {
+            width: 32px; height: 32px; border-radius: 50%;
+            border: 2px solid transparent; cursor: pointer;
+            transition: all 0.2s ease; position: relative;
+        }
+        .pd-colour-btn:hover, .pd-colour-btn.active { border-color: var(--gold); transform: scale(1.15); }
+        .pd-colour-btn::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid transparent; transition: border-color 0.2s; }
+        .pd-colour-btn.active::after { border-color: var(--gold); }
+
+        .pd-cta-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+        .pd-btn-cart {
+            width: 100%; padding: 16px; background: var(--roast); color: var(--camel);
+            border: none; font-size: 13px; letter-spacing: 3px; cursor: pointer;
+            transition: background 0.3s ease; font-family: inherit;
+        }
+        .pd-btn-cart:hover { background: var(--tamarind); }
+        .pd-btn-wishlist {
+            width: 100%; padding: 14px; background: transparent; color: var(--roast);
+            border: 1px solid var(--boho); font-size: 13px; letter-spacing: 2px;
+            cursor: pointer; transition: all 0.3s ease; font-family: inherit;
+        }
+        .pd-btn-wishlist:hover { border-color: var(--gold); color: var(--gold); }
+
+        .pd-shipping-note { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--boho); margin-top: -12px; margin-bottom: 24px; }
+
+        .pd-tabs { border-bottom: 1px solid rgba(109,58,60,0.2); display: flex; gap: 0; margin-bottom: 24px; flex-wrap: wrap; }
+        .pd-tab-btn {
+            padding: 10px 0; margin-right: 24px; background: none; border: none;
+            font-size: 13px; letter-spacing: 0.5px; color: var(--boho); cursor: pointer;
+            position: relative; font-family: inherit; transition: color 0.2s;
+        }
+        .pd-tab-btn::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.2s ease; }
+        .pd-tab-btn.active, .pd-tab-btn:hover { color: var(--roast); }
+        .pd-tab-btn.active::after { width: 100%; }
+        .pd-tab-content { display: none; }
+        .pd-tab-content.active { display: block; }
+        .pd-tab-content p { font-size: 14px; line-height: 1.8; color: var(--tamarind); margin-bottom: 14px; }
+        .pd-tab-content ul { padding-left: 18px; list-style: disc; }
+        .pd-tab-content ul li { font-size: 13px; color: var(--tamarind); margin-bottom: 6px; line-height: 1.6; }
+
+        .product-section-gap {
+            height: 2px;
+            background: linear-gradient(to right, transparent, rgba(184,146,74,0.35), transparent);
+        }
+
+        @media (max-width: 900px) {
+            .pd-layout { grid-template-columns: 1fr; }
+            .pd-gallery { position: relative; top: 0; height: 60vw; min-height: 320px; }
+            .pd-info { padding: 32px 24px; }
+            .product-nav a { padding: 12px 16px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-logo">VELOURA</div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="dropdown">
+    <a href="discover.html" class="dropdown-toggle">Discover Us &#9662;</a>
+    <div class="dropdown-menu">
+        <div class="dropdown-group">
+            <a href="discover.html#about">About Veloura</a>
+            <a href="discover.html#mission">Mission &amp; Vision</a>
+            <a href="discover.html#story">Our Story</a>
+            <a href="group.html">Our Team</a>
+        </div>
+    </div>
+</div>
+        <div class="dropdown">
+            <a href="product.html" class="dropdown-toggle">Product &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="bag.html" class="dropdown-heading">Bags</a>
+                    <a href="shoulder.html">Shoulder Bag</a>
+                    <a href="handheld.html">Handheld</a>
+                </div>
+                <div class="dropdown-group">
+                    <a href="shoes.html" class="dropdown-heading">Shoes</a>
+                    <a href="sneakers.html">Sneakers</a>
+                    <a href="heels.html">Heels</a>
+                </div>
+            </div>
+        </div>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="cart.html" class="cart-icon">&#128722; <span class="cart-count" id="navCartCount">0</span></a>
+    </div>
+</nav>
+
+<section class="page-banner">
+    <span class="section-label">VELOURA COLLECTION</span>
+    <h1>SHOULDER BAG</h1>
+    <p>Effortless style, carried with grace — for every woman, every occasion</p>
+</section>
+
+<nav class="product-nav">
+    <a href="#jane">Jane</a>
+    <a href="#vion">Vion</a>
+    <a href="#gabriella">Gabriella</a>
+</nav>
+
+<!-- ═══ PRODUCT 1: JANE (ganti Cassy) ═══ -->
+<div class="product-divider" id="jane">
+    <span class="num">01</span>
+    <h2>JANE</h2>
+</div>
+<div class="pd-layout">
+    <div class="pd-gallery">
+        <div class="pd-main-image">
+            <img id="jane-mainImg" src="images/jane1.jpg" alt="Jane Shoulder Bag" />
+            <button class="pd-gallery-nav prev" onclick="changeSlide('jane',-1)">&#8249;</button>
+            <button class="pd-gallery-nav next" onclick="changeSlide('jane',1)">&#8250;</button>
+        </div>
+        <div class="pd-thumbnails">
+            <img class="pd-thumb active" src="images/jane1.jpg" alt="Black" onclick="setThumb('jane',this,'images/jane1.jpg')" />
+            <img class="pd-thumb" src="images/jane2.jpg" alt="Pink" onclick="setThumb('jane',this,'images/jane2.jpg')" />
+        </div>
+    </div>
+    <div class="pd-info">
+        <div class="pd-category-label">SHOULDER BAG / VELOURA</div>
+        <span class="pd-badge">NEW ARRIVAL</span>
+        <h1 class="pd-title">JANE SHOULDER BAG</h1>
+        <div class="pd-price">RM89.00</div>
+        <div class="pd-divider"></div>
+        <div class="pd-option-label">Colour &nbsp;<span id="jane-colourName">Black</span></div>
+        <div class="pd-colours">
+            <button class="pd-colour-btn active" style="background:#1a1a1a;" title="Black" onclick="selectColour('jane',this,'Black','images/jane1.jpg')"></button>
+            <button class="pd-colour-btn" style="background:#F4A7B9;" title="Pink" onclick="selectColour('jane',this,'Pink','images/jane2.jpg')"></button>
+        </div>
+        <div class="pd-cta-group">
+            <button class="pd-btn-cart" onclick="addToCart(this)">ADD TO CART</button>
+            <button class="pd-btn-wishlist">&#9825; &nbsp;ADD TO WISHLIST</button>
+        </div>
+        <div class="pd-shipping-note">&#128666; &nbsp;Free shipping on orders above RM200</div>
+        <div class="pd-divider"></div>
+        <div class="pd-tabs">
+            <button class="pd-tab-btn active" onclick="switchTab(this,'jane-details')">Details</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'jane-care')">Info &amp; Care</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'jane-shipping')">Shipping</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'jane-returns')">Returns</button>
+        </div>
+        <div id="jane-details" class="pd-tab-content active">
+            <p>Jane is the everyday shoulder bag redefined. With its clean-lined rectangular body and adjustable strap, it sits perfectly at the hip for an effortlessly polished look.</p>
+            <p>The smooth vegan leather exterior and minimal gold hardware make Jane a versatile companion — dressed up or down, she always delivers.</p>
+            <ul>
+                <li>Smooth vegan leather exterior</li>
+                <li>Adjustable &amp; detachable shoulder strap</li>
+                <li>Magnetic snap closure</li>
+                <li>Interior: 1 zip pocket + 2 open pockets</li>
+                <li>Dimensions: 28 × 20 × 9 cm</li>
+            </ul>
+        </div>
+        <div id="jane-care" class="pd-tab-content">
+            <ul>
+                <li>Wipe clean with a soft, dry cloth after each use</li>
+                <li>Avoid prolonged exposure to moisture or direct sunlight</li>
+                <li>Store in the dust bag provided when not in use</li>
+                <li>Use a vegan leather conditioner to keep the material supple</li>
+                <li>Do not machine wash or submerge in water</li>
+            </ul>
+        </div>
+        <div id="jane-shipping" class="pd-tab-content">
+            <p>Standard delivery within Peninsular Malaysia takes 3 – 5 working days. East Malaysia may take 5 – 8 working days.</p>
+            <ul>
+                <li>Free shipping on orders above RM200</li>
+                <li>Standard: RM8 (Peninsular) / RM15 (East Malaysia)</li>
+                <li>Orders placed before 12 PM dispatched same business day</li>
+            </ul>
+        </div>
+        <div id="jane-returns" class="pd-tab-content">
+            <p>We accept returns within 14 days of delivery, provided the item is unused and in original packaging.</p>
+            <ul>
+                <li>Items marked Final Sale are non-returnable</li>
+                <li>Contact returns@veloura.my to initiate a return</li>
+                <li>Refunds processed within 7 – 10 business days</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="product-section-gap"></div>
+
+<!-- ═══ PRODUCT 2: VION ═══ -->
+<div class="product-divider" id="vion">
+    <span class="num">02</span>
+    <h2>VION</h2>
+</div>
+<div class="pd-layout">
+    <div class="pd-gallery">
+        <div class="pd-main-image">
+            <img id="vion-mainImg" src="images/vion2.jpg" alt="Vion Shoulder Bag" />
+            <button class="pd-gallery-nav prev" onclick="changeSlide('vion',-1)">&#8249;</button>
+            <button class="pd-gallery-nav next" onclick="changeSlide('vion',1)">&#8250;</button>
+        </div>
+        <div class="pd-thumbnails">
+            <img class="pd-thumb active" src="images/vion2.jpg" alt="Maroon" onclick="setThumb('vion',this,'images/vion2.jpg')" />
+            <img class="pd-thumb" src="images/vion1.jpg" alt="Cream" onclick="setThumb('vion',this,'images/vion1.jpg')" />
+        </div>
+    </div>
+    <div class="pd-info">
+        <div class="pd-category-label">SHOULDER BAG / VELOURA</div>
+        <span class="pd-badge">BESTSELLER</span>
+        <h1 class="pd-title">VION SHOULDER BAG</h1>
+        <div class="pd-price">RM99.00</div>
+        <div class="pd-divider"></div>
+        <div class="pd-option-label">Colour &nbsp;<span id="vion-colourName">Maroon</span></div>
+        <div class="pd-colours">
+            <button class="pd-colour-btn active" style="background:#8B3A3A;" title="Maroon" onclick="selectColour('vion',this,'Maroon','images/vion2.jpg')"></button>
+            <button class="pd-colour-btn" style="background:#F0E6D2; border: 1px solid #ccc;" title="Cream" onclick="selectColour('vion',this,'Cream','images/vion1.jpg')"></button>
+        </div>
+        <div class="pd-cta-group">
+            <button class="pd-btn-cart" onclick="addToCart(this)">ADD TO CART</button>
+            <button class="pd-btn-wishlist">&#9825; &nbsp;ADD TO WISHLIST</button>
+        </div>
+        <div class="pd-shipping-note">&#128666; &nbsp;Free shipping on orders above RM200</div>
+        <div class="pd-divider"></div>
+        <div class="pd-tabs">
+            <button class="pd-tab-btn active" onclick="switchTab(this,'vion-details')">Details</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'vion-care')">Info &amp; Care</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'vion-shipping')">Shipping</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'vion-returns')">Returns</button>
+        </div>
+        <div id="vion-details" class="pd-tab-content active">
+            <p>Vion is a shoulder bag that means business — in the best possible way. Its structured half-moon body and chain-link strap create a sophisticated silhouette with a modern edge.</p>
+            <p>Whether draped over the shoulder or tucked under the arm, Vion commands attention without saying a word.</p>
+            <ul>
+                <li>Crinkled vegan leather with subtle sheen</li>
+                <li>Gold-tone chain shoulder strap (adjustable)</li>
+                <li>Flap-over with magnetic closure</li>
+                <li>Interior zip pocket + card slots</li>
+                <li>Dimensions: 32 × 22 × 10 cm</li>
+            </ul>
+        </div>
+        <div id="vion-care" class="pd-tab-content">
+            <ul>
+                <li>Wipe clean with a soft, dry cloth after each use</li>
+                <li>Avoid prolonged exposure to moisture or direct sunlight</li>
+                <li>Store in the dust bag provided when not in use</li>
+                <li>Polish chain hardware occasionally with a dry cloth</li>
+                <li>Do not machine wash or submerge in water</li>
+            </ul>
+        </div>
+        <div id="vion-shipping" class="pd-tab-content">
+            <p>Standard delivery within Peninsular Malaysia takes 3 – 5 working days. East Malaysia may take 5 – 8 working days.</p>
+            <ul>
+                <li>Free shipping on orders above RM200</li>
+                <li>Standard: RM8 (Peninsular) / RM15 (East Malaysia)</li>
+                <li>Orders placed before 12 PM dispatched same business day</li>
+            </ul>
+        </div>
+        <div id="vion-returns" class="pd-tab-content">
+            <p>We accept returns within 14 days of delivery, provided the item is unused and in original packaging.</p>
+            <ul>
+                <li>Items marked Final Sale are non-returnable</li>
+                <li>Contact returns@veloura.my to initiate a return</li>
+                <li>Refunds processed within 7 – 10 business days</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="product-section-gap"></div>
+
+<!-- ═══ PRODUCT 3: GABRIELLA ═══ -->
+<div class="product-divider" id="gabriella">
+    <span class="num">03</span>
+    <h2>GABRIELLA</h2>
+</div>
+<div class="pd-layout">
+    <div class="pd-gallery">
+        <div class="pd-main-image">
+            <img id="gabriella-mainImg" src="images/gabriella1.jpg" alt="Gabriella Shoulder Bag" />
+            <button class="pd-gallery-nav prev" onclick="changeSlide('gabriella',-1)">&#8249;</button>
+            <button class="pd-gallery-nav next" onclick="changeSlide('gabriella',1)">&#8250;</button>
+        </div>
+        <div class="pd-thumbnails">
+            <img class="pd-thumb active" src="images/gabriella1.jpg" alt="Black" onclick="setThumb('gabriella',this,'images/gabriella1.jpg')" />
+            <img class="pd-thumb" src="images/gabriella2.jpg" alt="Beige" onclick="setThumb('gabriella',this,'images/gabriella2.jpg')" />
+        </div>
+    </div>
+    <div class="pd-info">
+        <div class="pd-category-label">SHOULDER BAG / VELOURA</div>
+        <span class="pd-badge">LIMITED</span>
+        <h1 class="pd-title">GABRIELLA SHOULDER BAG</h1>
+        <div class="pd-price">RM109.00</div>
+        <div class="pd-divider"></div>
+        <div class="pd-option-label">Colour &nbsp;<span id="gabriella-colourName">Black</span></div>
+        <div class="pd-colours">
+            <button class="pd-colour-btn active" style="background:#1a1a1a;" title="Black" onclick="selectColour('gabriella',this,'Black','images/gabriella1.jpg')"></button>
+            <button class="pd-colour-btn" style="background:#E8D5C0;" title="Beige" onclick="selectColour('gabriella',this,'Beige','images/gabriella2.jpg')"></button>
+        </div>
+        <div class="pd-cta-group">
+            <button class="pd-btn-cart" onclick="addToCart(this)">ADD TO CART</button>
+            <button class="pd-btn-wishlist">&#9825; &nbsp;ADD TO WISHLIST</button>
+        </div>
+        <div class="pd-shipping-note">&#128666; &nbsp;Free shipping on orders above RM200</div>
+        <div class="pd-divider"></div>
+        <div class="pd-tabs">
+            <button class="pd-tab-btn active" onclick="switchTab(this,'gabriella-details')">Details</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'gabriella-care')">Info &amp; Care</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'gabriella-shipping')">Shipping</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'gabriella-returns')">Returns</button>
+        </div>
+        <div id="gabriella-details" class="pd-tab-content active">
+            <p>Gabriella is Veloura's crown jewel — a large-format shoulder bag designed for the woman who carries her world with elegance. Soft-structured yet roomy, she is the perfect everyday-to-evening companion.</p>
+            <p>With a braided leather strap and slouchy silhouette, Gabriella exudes a relaxed luxury that only gets better with time.</p>
+            <ul>
+                <li>Soft vegan leather with natural grain texture</li>
+                <li>Braided shoulder strap (fixed length)</li>
+                <li>Zip-top closure with tassel pull</li>
+                <li>Interior: 2 zip pockets + 4 card slots + key hook</li>
+                <li>Dimensions: 36 × 28 × 13 cm</li>
+            </ul>
+        </div>
+        <div id="gabriella-care" class="pd-tab-content">
+            <ul>
+                <li>Wipe clean with a soft, dry cloth after each use</li>
+                <li>Avoid prolonged exposure to moisture or direct sunlight</li>
+                <li>Store stuffed with tissue paper to maintain shape</li>
+                <li>Use a vegan leather conditioner every few months</li>
+                <li>Do not machine wash or submerge in water</li>
+            </ul>
+        </div>
+        <div id="gabriella-shipping" class="pd-tab-content">
+            <p>Standard delivery within Peninsular Malaysia takes 3 – 5 working days. East Malaysia may take 5 – 8 working days.</p>
+            <ul>
+                <li>Free shipping on orders above RM200</li>
+                <li>Standard: RM8 (Peninsular) / RM15 (East Malaysia)</li>
+                <li>Orders placed before 12 PM dispatched same business day</li>
+            </ul>
+        </div>
+        <div id="gabriella-returns" class="pd-tab-content">
+            <p>We accept returns within 14 days of delivery, provided the item is unused and in original packaging.</p>
+            <ul>
+                <li>Items marked Final Sale are non-returnable</li>
+                <li>Contact returns@veloura.my to initiate a return</li>
+                <li>Refunds processed within 7 – 10 business days</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover Us</a>
+        <a href="product.html">Product</a>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="footer-col">
+        <h4>CUSTOMER SERVICE</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+        <h4>ABOUT</h4>
+        <a href="discover.html#story">Our Story</a>
+        <a href="group.html">Our Team</a>
+    </div>
+    <div class="footer-col">
+        <h4>FOLLOW US</h4>
+        <a href="https://www.instagram.com/veloura_0fficixal?igsh=MXNzbzZ3d2x5OW8zOQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@veloura_0fficixal?_r=1&amp;_t=ZS-97FjYYXjdno" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://youtube.com/@veloureofficial-s3d?si=jYcmh6d1OnVxv0ld" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+    <div class="footer-col">
+        <h4>OPERATION HOURS</h4>
+        <p>Monday &#8211; Friday: 9:00 AM &#8211; 12:30 AM</p>
+        <p>Saturday &#8211; Sunday: 10:00 AM &#8211; 1:00 AM</p>
+        <p>Public Holidays: 11:00 AM &#8211; 8:00 PM</p>
+        <p id="storeStatus" class="store-status">Checking status...</p>
+    </div>
+</footer>
+
+<script>
+    var thumbState = { jane: 0, vion: 0, gabriella: 0 };
+
+    function setThumb(product, el, src) {
+        var wrap = el.closest('.pd-gallery');
+        wrap.querySelectorAll('.pd-thumb').forEach(function(t){ t.classList.remove('active'); });
+        el.classList.add('active');
+        document.getElementById(product + '-mainImg').src = src;
+        var thumbs = Array.from(wrap.querySelectorAll('.pd-thumb'));
+        thumbState[product] = thumbs.indexOf(el);
+    }
+
+    function changeSlide(product, dir) {
+        var wrap = document.getElementById(product + '-mainImg').closest('.pd-gallery');
+        var thumbs = Array.from(wrap.querySelectorAll('.pd-thumb'));
+        thumbState[product] = (thumbState[product] + dir + thumbs.length) % thumbs.length;
+        setThumb(product, thumbs[thumbState[product]], thumbs[thumbState[product]].src);
+    }
+
+    var colourImages = {
+        'jane':      { 'Black':  'images/jane1.jpg', 'Pink':  'images/jane2.jpg' },
+        'vion':      { 'Maroon': 'images/vion2.jpg',  'Cream': 'images/vion1.jpg' },
+        'gabriella': { 'Black':  'images/gabriella1.jpg', 'Beige': 'images/gabriella2.jpg' }
+    };
+
+    function selectColour(product, btn, name, imgSrc) {
+        btn.closest('.pd-colours').querySelectorAll('.pd-colour-btn').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById(product + '-colourName').textContent = name;
+
+        var src = (colourImages[product] && colourImages[product][name]) ? colourImages[product][name] : imgSrc;
+        document.getElementById(product + '-mainImg').src = src;
+
+        // Sync active thumbnail dengan colour yang dipilih
+        var wrap = document.getElementById(product + '-mainImg').closest('.pd-gallery');
+        var thumbs = Array.from(wrap.querySelectorAll('.pd-thumb'));
+        thumbs.forEach(function(t){ t.classList.remove('active'); });
+        var matchThumb = thumbs.find(function(t){ return t.src.indexOf(src.split('/').pop()) !== -1; });
+        if (matchThumb) {
+            matchThumb.classList.add('active');
+            thumbState[product] = thumbs.indexOf(matchThumb);
+        }
+    }
+
+    function switchTab(btn, tabId) {
+        var tabWrap = btn.closest('.pd-info');
+        tabWrap.querySelectorAll('.pd-tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        tabWrap.querySelectorAll('.pd-tab-content').forEach(function(c){ c.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+    }
+
+    function getCart() {
+        try { return JSON.parse(localStorage.getItem('veloura_cart')) || []; } catch(e) { return []; }
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem('veloura_cart', JSON.stringify(cart));
+    }
+
+    function updateCartCount() {
+        var cart = getCart();
+        var total = cart.reduce(function(sum, item) { return sum + item.qty; }, 0);
+        var countEl = document.getElementById('navCartCount');
+        if (countEl) countEl.textContent = total;
+    }
+
+    function addToCart(btn) {
+        var infoDiv = btn.closest('.pd-info');
+        var productName = infoDiv.querySelector('.pd-title').textContent.trim();
+        var priceText = infoDiv.querySelector('.pd-price').textContent.trim();
+        var price = parseFloat(priceText.replace('RM', '').replace(',', ''));
+        var selectedColour = infoDiv.querySelector('[id$="-colourName"]').textContent.trim();
+        var image = btn.closest('.pd-layout').querySelector('.pd-main-image img').src;
+
+        var cart = getCart();
+        var existing = cart.find(function(item) {
+            return item.name === productName && item.colour === selectedColour;
+        });
+
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            cart.push({ name: productName, price: price, colour: selectedColour, size: '', image: image, qty: 1 });
+        }
+
+        saveCart(cart);
+        updateCartCount();
+
+        var original = btn.textContent;
+        btn.textContent = '✓ ADDED TO CART';
+        btn.style.background = '#3a6b3a';
+        setTimeout(function() { btn.textContent = original; btn.style.background = ''; }, 2000);
+    }
+
+    updateCartCount();
+</script>
+</body>
+</html>

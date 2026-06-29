@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="index,follow" />
+    <meta name="keywords" content="Veloura, contact us, customer service" />
+    <meta name="description" content="Veloura - Contact Us" />
+    <meta name="author" content="Group Project IML254" />
+    <title>Veloura - Contact Us</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <style type="text/css">
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .nav-logo-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #c6a96c;
+            flex-shrink: 0;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .nav-logo-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #f5f0ea;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-logo">
+        <div class="nav-logo-circle">
+            <img src="images/logoveloura.jpg" alt="Veloura Logo" />
+        </div>
+        <span class="nav-logo-text">VELOURA</span>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="dropdown">
+            <a href="discover.html" class="dropdown-toggle">Discover Us &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="discover.html#about">About Veloura</a>
+                    <a href="discover.html#mission">Mission &amp; Vision</a>
+                    <a href="discover.html#story">Our Story</a>
+                    <a href="group.html">Our Team</a>
+                </div>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="product.html" class="dropdown-toggle">Product &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="bag.html" class="dropdown-heading">Bags</a>
+                    <a href="shoulder.html">Shoulder Bag</a>
+                    <a href="handheld.html">Handheld</a>
+                </div>
+                <div class="dropdown-group">
+                    <a href="shoes.html" class="dropdown-heading">Shoes</a>
+                    <a href="sneakers.html">Sneakers</a>
+                    <a href="heels.html">Heels</a>
+                </div>
+            </div>
+        </div>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="cart.html" class="cart-icon">&#128722; <span class="cart-count" id="navCartCount">0</span></a>
+    </div>
+</nav>
+
+<section class="page-banner">
+    <h1>CONTACT US</h1>
+    <p>We would love to hear from you</p>
+</section>
+
+<section class="contact-section">
+
+    <div class="contact-info">
+        <h2>Get In Touch</h2>
+        <p>Have a question about an order, a product, or just want to say hello? Fill in the form and our team will get back to you within 1 to 2 business days.</p>
+
+        <div class="contact-detail">
+            <h4>EMAIL</h4>
+            <p>velouraofficixal@gmail.com</p>
+        </div>
+        <div class="contact-detail">
+            <h4>PHONE</h4>
+            <p>+60 13-265 7569</p>
+        </div>
+        
+        <div class="contact-detail">
+            <h4>OPERATION HOURS</h4>
+            <p>Monday &#8211; Friday: 9:00 AM &#8211; 12:30 AM</p>
+            <p>Saturday &#8211; Sunday: 10:00 AM &#8211; 1:00 AM</p>
+            <p>Public Holidays: 11:00 AM &#8211; 8:00 PM</p>
+        </div>
+    </div>
+
+    <div class="contact-form-wrap">
+        <h2>Send Us a Message</h2>
+        <form id="contactForm" action="#" class="contact-form">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" required="required" />
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required="required" />
+
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required="required" />
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required="required"></textarea>
+
+            <button type="submit" id="sendBtn" class="btn-promo">SEND MESSAGE</button>
+            <p id="formMsg" style="margin-top:12px; font-weight:bold; display:none;"></p>
+        </form>
+    </div>
+
+</section>
+
+<footer class="site-footer">
+    <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover Us</a>
+        <a href="product.html">Product</a>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="footer-col">
+        <h4>CUSTOMER SERVICE</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+        <h4>ABOUT</h4>
+        <a href="discover.html#story">Our Story</a>
+        <a href="group.html">Our Team</a>
+    </div>
+    <div class="footer-col">
+        <h4>FOLLOW US</h4>
+        <a href="https://www.instagram.com/veloura_0fficixal?igsh=MXNzbzZ3d2x5OW8zOQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@veloura_0fficixal?_r=1&amp;_t=ZS-97FjYYXjdno" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://youtube.com/@veloureofficial-s3d?si=jYcmh6d1OnVxv0ld" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+    <div class="footer-col">
+        <h4>OPERATION HOURS</h4>
+        <p>Monday &#8211; Friday: 9:00 AM &#8211; 12:30 AM</p>
+        <p>Saturday &#8211; Sunday: 10:00 AM &#8211; 1:00 AM</p>
+        <p>Public Holidays: 11:00 AM &#8211; 8:00 PM</p>
+        <p id="storeStatus" class="store-status">Checking status...</p>
+    </div>
+</footer>
+
+<!-- CLOSED MODAL -->
+<div id="closedModal" class="modal-overlay">
+    <div class="modal-box">
+        <h3>We're Currently Closed</h3>
+        <p>Thank you for visiting Veloura! Our store is closed at the moment.</p>
+        <p class="modal-hours">We'll be back during our operating hours:</p>
+        <p>Mon&#8211;Fri: 9AM&#8211;12:30AM &#160;|&#160; Sat&#8211;Sun: 10AM&#8211;1:00AM</p>
+        <button type="button" id="closeModalBtn" class="btn-modal-close">Continue Browsing</button>
+    </div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+
+/* ── GOOGLE FORM SETUP ── */
+/* Form ID dan entry IDs Google Form Veloura */
+var GOOGLE_FORM_ID = '1FAIpQLSd7dzZbzdWK9PQRnAbFyD_X5Sh0baQ56IUxiS8-iZj7JTkYVA';
+var GOOGLE_FORM_ACTION = 'https://docs.google.com/forms/d/e/' + GOOGLE_FORM_ID + '/formResponse';
+
+var ENTRY_FULL_NAME = 'entry.1043607583';
+var ENTRY_EMAIL     = 'entry.996087776';
+var ENTRY_SUBJECT   = 'entry.578411663';
+var ENTRY_MESSAGE   = 'entry.677072944';
+
+/* ── CART COUNT (sama logic macam page lain) ── */
+function getCart() {
+    try { return JSON.parse(localStorage.getItem('veloura_cart')) || []; } catch (e) { return []; }
+}
+function updateCartCount() {
+    var cart = getCart();
+    var total = cart.reduce(function(sum, item) { return sum + item.qty; }, 0);
+    var countEl = document.getElementById('navCartCount');
+    if (countEl) countEl.textContent = total;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    /* ── SYNC CART COUNT (dari localStorage) ── */
+    updateCartCount();
+
+    /* ── CONTACT FORM SUBMIT (ke Google Form) ── */
+    var form = document.getElementById('contactForm');
+    var sendBtn = document.getElementById('sendBtn');
+    var formMsg = document.getElementById('formMsg');
+
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            sendBtn.textContent = 'SENDING...';
+            sendBtn.disabled = true;
+            formMsg.style.display = 'none';
+
+            var formData = new FormData();
+            formData.append(ENTRY_FULL_NAME, document.getElementById('fullName').value);
+            formData.append(ENTRY_EMAIL, document.getElementById('email').value);
+            formData.append(ENTRY_SUBJECT, document.getElementById('subject').value);
+            formData.append(ENTRY_MESSAGE, document.getElementById('message').value);
+
+            /* 
+               Nota: Google Forms tidak membenarkan CORS, jadi kita guna mode 'no-cors'.
+               Ini bermakna kita tidak boleh baca response sebenar (sentiasa dianggap
+               berjaya selagi request berjaya dihantar tanpa network error).
+            */
+            fetch(GOOGLE_FORM_ACTION, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: formData
+            })
+                .then(function() {
+                    formMsg.textContent = 'Your message has been sent! We will get back to you within 1-2 business days.';
+                    formMsg.style.color = '#4a7c4e';
+                    formMsg.style.display = 'block';
+                    form.reset();
+                    sendBtn.textContent = 'SEND MESSAGE';
+                    sendBtn.disabled = false;
+                })
+                .catch(function(error) {
+                    formMsg.textContent = 'Oops! Something went wrong. Please try again or email us directly at support@veloura.com';
+                    formMsg.style.color = '#c0392b';
+                    formMsg.style.display = 'block';
+                    sendBtn.textContent = 'SEND MESSAGE';
+                    sendBtn.disabled = false;
+                });
+        });
+    }
+
+    /* ── STORE STATUS & MODAL ── */
+    var isOpen = updateStoreStatus();
+    var modal = document.getElementById('closedModal');
+    var closeBtn = document.getElementById('closeModalBtn');
+
+    if (!isOpen && modal) {
+        modal.className = modal.className + ' show';
+    }
+    if (closeBtn && modal) {
+        closeBtn.addEventListener('click', function() {
+            modal.className = modal.className.replace(' show', '');
+        });
+    }
+
+    setInterval(updateStoreStatus, 60000);
+});
+
+/* ── STORE STATUS FUNCTION ── */
+function updateStoreStatus() {
+    var now = new Date();
+    var day = now.getDay();
+    var hours = now.getHours();
+    var minutes = now.getMinutes();
+    var currentTime = hours + (minutes / 60);
+
+    if (hours < 2) { currentTime = currentTime + 24; }
+
+    var openTime, closeTime;
+    if (day === 0 || day === 6) {
+        openTime = 10; closeTime = 25;
+    } else {
+        openTime = 9; closeTime = 24.5;
+    }
+
+    var statusEl = document.getElementById('storeStatus');
+    var isOpen = currentTime >= openTime && currentTime < closeTime;
+    if (statusEl) {
+        if (isOpen) {
+            statusEl.textContent = 'OPEN NOW';
+            statusEl.className = 'store-status open';
+        } else {
+            statusEl.textContent = 'CLOSED NOW';
+            statusEl.className = 'store-status closed';
+        }
+    }
+    return isOpen;
+}
+
+//]]>
+</script>
+
+</body>
+</html>

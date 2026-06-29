@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="index,follow" />
+    <meta name="keywords" content="Veloura, our team, group members" />
+    <meta name="description" content="Veloura - Meet The Team" />
+    <meta name="author" content="Group Project IML254" />
+    <title>Veloura - Our Team</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <style type="text/css">
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .nav-logo-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #c6a96c;
+            flex-shrink: 0;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .nav-logo-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #f5f0ea;
+        }
+
+        /* ── TEAM SECTION ── */
+        .team-section {
+            padding: 60px 8% 80px;
+            text-align: center;
+        }
+        .team-section .team-intro {
+            max-width: 650px;
+            margin: 0 auto 50px;
+            color: #5a4f43;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        .team-card {
+            background: #fff;
+            border: 1px solid #e3d9c8;
+            border-radius: 10px;
+            padding: 30px 20px 26px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .team-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+        }
+        .team-photo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 3px solid #c6a96c;
+            background: #f0e9dc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .team-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .team-photo span {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #c6a96c;
+            letter-spacing: 1px;
+        }
+        .team-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #2b1c14;
+            margin-bottom: 4px;
+        }
+        .team-role {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #c6a96c;
+            margin-bottom: 14px;
+        }
+        .team-desc {
+            font-size: 0.92rem;
+            color: #6b5f50;
+            line-height: 1.55;
+        }
+
+        @media (max-width: 900px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 540px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-logo">
+        <div class="nav-logo-circle">
+            <img src="images/logoveloura.jpg" alt="Veloura Logo" />
+        </div>
+        <span class="nav-logo-text">VELOURA</span>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="dropdown">
+            <a href="discover.html" class="dropdown-toggle">Discover Us &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="discover.html#about">About Veloura</a>
+                    <a href="discover.html#mission">Mission &amp; Vision</a>
+                    <a href="discover.html#story">Our Story</a>
+                    <a href="group.html">Our Team</a>
+                </div>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="product.html" class="dropdown-toggle">Product &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="bag.html" class="dropdown-heading">Bags</a>
+                    <a href="shoulder.html">Shoulder Bag</a>
+                    <a href="handheld.html">Handheld</a>
+                </div>
+                <div class="dropdown-group">
+                    <a href="shoes.html" class="dropdown-heading">Shoes</a>
+                    <a href="sneakers.html">Sneakers</a>
+                    <a href="heels.html">Heels</a>
+                </div>
+            </div>
+        </div>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="cart.html" class="cart-icon">&#128722; <span class="cart-count" id="navCartCount">0</span></a>
+    </div>
+</nav>
+
+<section class="page-banner">
+    <h1>OUR TEAM</h1>
+    <p>The people behind Veloura</p>
+</section>
+
+<section class="team-section">
+    <p class="team-intro">Veloura is brought to life by a small team of four, each bringing a different strength to the table &#8212; from design and development to content and strategy. Together, we built this brand from the ground up.</p>
+
+    <div class="team-grid">
+
+        <div class="team-card">
+            <div class="team-photo">
+    <img src="images/haifa1.jpg" alt="Member 1" />
+</div>
+            <div class="team-name">Haifa</div>
+            <div class="team-role">Creative Director</div>
+            <p class="team-desc">Leads the overall visual identity of Veloura &#8212; from branding and color palette to the look and feel of every page.</p>
+        </div>
+
+        <div class="team-card">
+            <div class="team-photo">
+    <img src="images/ziqa2.jpg" alt="Member 2" />
+</div>
+            <div class="team-name">Ziqa</div>
+            <div class="team-role">Web Developer</div>
+            <p class="team-desc">Handles the coding side of things &#8212; building and connecting all the pages, forms, and interactive features.</p>
+        </div>
+
+        <div class="team-card">
+            <div class="team-photo">
+    <img src="images/najah1.jpg" alt="Member 3" />
+</div>
+            <div class="team-name">Najah</div>
+            <div class="team-role">Content Strategist</div>
+            <p class="team-desc">Writes and organizes the words you see across the site &#8212; product descriptions, brand story, and messaging.</p>
+        </div>
+
+        <div class="team-card">
+            <div class="team-photo">
+    <img src="images/basyu1.jpeg" alt="Member 4" />
+</div>
+            <div class="team-name">Basyirah
+            <div class="team-role">Marketing &amp; Research Lead</div>
+            <p class="team-desc">Researches the market and audience, and shapes how Veloura positions itself and reaches its customers.</p>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover Us</a>
+        <a href="product.html">Product</a>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="footer-col">
+        <h4>CUSTOMER SERVICE</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+        <h4>ABOUT</h4>
+        <a href="discover.html#story">Our Story</a>
+        <a href="group.html">Our Team</a>
+    </div>
+    <div class="footer-col">
+        <h4>FOLLOW US</h4>
+        <a href="https://www.instagram.com/veloura_0fficixal?igsh=MXNzbzZ3d2x5OW8zOQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@veloura_0fficixal?_r=1&amp;_t=ZS-97FjYYXjdno" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://youtube.com/@veloureofficial-s3d?si=jYcmh6d1OnVxv0ld" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+    <div class="footer-col">
+        <h4>OPERATION HOURS</h4>
+        <p>Monday &#8211; Friday: 9:00 AM &#8211; 12:30 AM</p>
+        <p>Saturday &#8211; Sunday: 10:00 AM &#8211; 1:00 AM</p>
+        <p>Public Holidays: 11:00 AM &#8211; 8:00 PM</p>
+        <p id="storeStatus" class="store-status">Checking status...</p>
+    </div>
+</footer>
+
+<script type="text/javascript">
+//<![CDATA[
+document.addEventListener('DOMContentLoaded', function() {
+    var isOpen = updateStoreStatus();
+    setInterval(updateStoreStatus, 60000);
+});
+
+function updateStoreStatus() {
+    var now = new Date();
+    var day = now.getDay();
+    var hours = now.getHours();
+    var minutes = now.getMinutes();
+    var currentTime = hours + (minutes / 60);
+
+    if (hours < 2) { currentTime = currentTime + 24; }
+
+    var openTime, closeTime;
+    if (day === 0 || day === 6) {
+        openTime = 10; closeTime = 25;
+    } else {
+        openTime = 9; closeTime = 24.5;
+    }
+
+    var statusEl = document.getElementById('storeStatus');
+    var isOpen = currentTime >= openTime && currentTime < closeTime;
+    if (statusEl) {
+        if (isOpen) {
+            statusEl.textContent = 'OPEN NOW';
+            statusEl.className = 'store-status open';
+        } else {
+            statusEl.textContent = 'CLOSED NOW';
+            statusEl.className = 'store-status closed';
+        }
+    }
+    return isOpen;
+}
+//]]>
+</script>
+
+</body>
+</html>

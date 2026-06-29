@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Veloura - FAQ</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <style>
+        .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-circle { width:40px; height:40px; border-radius:50%; overflow:hidden; border:2px solid #c6a96c; flex-shrink:0; background:#fff; display:flex; align-items:center; justify-content:center; }
+.nav-logo-circle img { width:100%; height:100%; object-fit:cover; display:block; }
+.nav-logo-text { font-size:1.2rem; font-weight:bold; letter-spacing:2px; color:#f5f0ea; }
+        .faq-banner {
+            text-align: center;
+            padding: 60px 20px 44px;
+            background: #2B0A10;
+        }
+        .faq-banner .section-label {
+            display: inline-block;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--gold, #b8924a);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .faq-banner h1 {
+            font-size: 36px;
+            letter-spacing: 6px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: #f5e6d3;
+        }
+        .faq-banner p {
+            font-size: 13px;
+            color: rgba(198,179,154,0.7);
+            letter-spacing: 1px;
+        }
+        .faq-gold-bar {
+            width: 50px;
+            height: 1px;
+            background: var(--gold, #b8924a);
+            margin: 16px auto 0;
+        }
+
+        .faq-wrapper {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 56px 24px 80px;
+        }
+
+        .faq-category {
+            margin-bottom: 48px;
+        }
+        .faq-category-title {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gold, #b8924a);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .faq-category-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(109,58,60,0.2);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(109,58,60,0.15);
+        }
+        .faq-item:first-of-type {
+            border-top: 1px solid rgba(109,58,60,0.15);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+        }
+        .faq-question span {
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            color: var(--roast, #280b0f);
+            line-height: 1.5;
+        }
+        .faq-question:hover span {
+            color: var(--gold, #b8924a);
+        }
+        .faq-icon {
+            width: 22px;
+            height: 22px;
+            border: 1px solid rgba(109,58,60,0.35);
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: var(--gold, #b8924a);
+            transition: all 0.3s ease;
+            line-height: 1;
+        }
+        .faq-item.open .faq-icon {
+            background: var(--gold, #b8924a);
+            color: #fff;
+            border-color: var(--gold, #b8924a);
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.25s ease;
+        }
+        .faq-answer-inner {
+            padding: 0 0 20px;
+            font-size: 13px;
+            color: var(--tamarind, #3d1a1c);
+            line-height: 1.8;
+        }
+        .faq-answer-inner a {
+            color: var(--gold, #b8924a);
+            text-decoration: underline;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-contact-bar {
+            background: #f5f0ea;
+            border-top: 1px solid rgba(109,58,60,0.12);
+            text-align: center;
+            padding: 48px 24px;
+        }
+        .faq-contact-bar p {
+            font-size: 13px;
+            color: var(--boho, #6d3a3c);
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+        .faq-contact-bar a {
+            display: inline-block;
+            padding: 14px 36px;
+            background: var(--roast, #280b0f);
+            color: #f5f0ea;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+        .faq-contact-bar a:hover {
+            background: #6d3a3c;
+        }
+
+        @media (max-width: 600px) {
+            .faq-banner h1 { font-size: 26px; letter-spacing: 4px; }
+            .faq-wrapper { padding: 40px 16px 60px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-logo">
+        <div class="nav-logo-circle">
+            <img src="images/logoveloura.jpg" alt="Veloura Logo" />
+        </div>
+        <span class="nav-logo-text">VELOURA</span>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="dropdown">
+            <a href="discover.html" class="dropdown-toggle">Discover Us &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="discover.html#about">About Veloura</a>
+                    <a href="discover.html#mission">Mission &amp; Vision</a>
+                    <a href="discover.html#story">Our Story</a>
+                    <a href="group.html">Our Team</a>
+                </div>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="product.html" class="dropdown-toggle">Product &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="bag.html" class="dropdown-heading">Bags</a>
+                    <a href="shoulder.html">Shoulder Bag</a>
+                    <a href="handheld.html">Handheld</a>
+                </div>
+                <div class="dropdown-group">
+                    <a href="shoes.html" class="dropdown-heading">Shoes</a>
+                    <a href="sneakers.html">Sneakers</a>
+                    <a href="heels.html">Heels</a>
+                </div>
+            </div>
+        </div>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="cart.html" class="cart-icon">&#128722; <span class="cart-count" id="navCartCount">0</span></a>
+    </div>
+</nav>
+
+<div class="faq-banner">
+    <span class="section-label">Help Centre</span>
+    <h1>FAQ</h1>
+    <p>Everything you need to know about shopping with Veloura</p>
+    <div class="faq-gold-bar"></div>
+</div>
+
+<div class="faq-wrapper">
+
+    <!-- ORDERS & PAYMENT -->
+    <div class="faq-category">
+        <div class="faq-category-title">Orders &amp; Payment</div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>What payment methods do you accept?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    We accept major credit and debit cards (Visa, Mastercard), online banking (FPX), and e-wallets including Touch 'n Go, GrabPay, and Boost. We also offer Atome for 3-month interest-free instalment payments.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>Can I modify or cancel my order after placing it?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    Orders can be modified or cancelled within 1 hour of placement. After that, the order moves into processing and cannot be changed. Please contact us immediately at <a href="contact.html">contact us</a> if you need to make changes.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>Will I receive a confirmation after ordering?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    Yes, an order confirmation will be sent to your registered email address shortly after your purchase. Please check your spam or junk folder if you do not see it within a few minutes.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>Is it safe to use my card on Veloura?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    Absolutely. All transactions on Veloura are secured with SSL encryption. We do not store your card details — all payment processing is handled by certified payment gateways.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHIPPING & DELIVERY -->
+    <div class="faq-category">
+        <div class="faq-category-title">Shipping &amp; Delivery</div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>How long does delivery take?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    Standard delivery within Peninsular Malaysia takes 3 – 5 working days. For East Malaysia (Sabah &amp; Sarawak), please allow 5 – 8 working days. Orders placed before 12 PM on business days are dispatched the same day.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>How much does shipping cost?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    Shipping is RM8 for Peninsular Malaysia and RM15 for East Malaysia. Orders above RM200 qualify for free shipping automatically — no code needed.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>Can I track my order?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    Yes. Once your order is dispatched, you will receive a tracking number via email. You can use this to monitor your delivery through our courier's website.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>Do you ship internationally?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    Currently, Veloura ships within Malaysia only. We are working on expanding to international destinations — stay tuned to our social media for updates.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RETURNS & REFUNDS -->
+    <div class="faq-category">
+        <div class="faq-category-title">Returns &amp; Refunds</div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>What is your return policy?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    We accept returns within 14 days of delivery, provided the item is unused, unworn, and in its original packaging with all tags attached. Items marked as Final Sale are non-returnable.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>How do I initiate a return?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    Email us at returns@veloura.my with your order number and reason for return. Our team will respond within 1 – 2 business days with further instructions.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>How long does a refund take?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    Once your returned item is received and inspected, refunds are processed within 7 – 10 business days. The amount will be credited back to your original payment method.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>What if I received a damaged or wrong item?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    We sincerely apologise for any inconvenience. Please contact us at <a href="contact.html">contact us</a> within 48 hours of receiving your order with photos of the item. We will arrange a replacement or full refund at no cost to you.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="faq-category">
+        <div class="faq-category-title">Products</div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>Are Veloura products made from real leather?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    All Veloura bags and shoes are crafted from premium vegan leather. We are committed to cruelty-free fashion without compromising on quality or aesthetics.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>How do I care for my Veloura bag or shoes?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    Wipe clean with a soft, dry cloth after each use. Avoid prolonged exposure to moisture or direct sunlight. Store in the dust bag provided when not in use. Use a vegan leather conditioner every few months to maintain suppleness. Do not machine wash or submerge in water.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>How do I know which shoe size to order?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    Our shoes are sized in EU sizing. We recommend ordering your usual EU size. If you are between sizes, we suggest sizing up for a more comfortable fit. Each product page includes available sizes for that style.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>Will sold-out items be restocked?</span>
+                <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">
+                    Select styles are restocked periodically. Follow us on Instagram and Facebook, or check back on the product page regularly for availability updates. Limited edition items may not be restocked once sold out.
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="faq-contact-bar">
+    <p>Still have questions? Our team is happy to help.</p>
+    <a href="contact.html">Contact Us</a>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover Us</a>
+        <a href="product.html">Product</a>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="footer-col">
+        <h4>CUSTOMER SERVICE</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+        <h4>ABOUT</h4>
+        <a href="discover.html#story">Our Story</a>
+        <a href="group.html">Our Team</a>
+    </div>
+    <div class="footer-col">
+        <h4>FOLLOW US</h4>
+        <a href="https://www.instagram.com/veloura_0fficixal?igsh=MXNzbzZ3d2x5OW8zOQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@veloura_0fficixal?_r=1&amp;_t=ZS-97FjYYXjdno" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://youtube.com/@veloureofficial-s3d?si=jYcmh6d1OnVxv0ld" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+    <div class="footer-col">
+        <h4>OPERATION HOURS</h4>
+        <p>Monday &#8211; Friday: 9:00 AM &#8211; 12:30 AM</p>
+        <p>Saturday &#8211; Sunday: 10:00 AM &#8211; 1:00 AM</p>
+        <p>Public Holidays: 11:00 AM &#8211; 8:00 PM</p>
+        <p id="storeStatus" class="store-status">Checking status...</p>
+    </div>
+</footer>
+
+<script type="text/javascript">
+    function toggleFaq(btn) {
+        var item = btn.parentNode;
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(function(el) {
+            el.classList.remove('open');
+        });
+        if (!isOpen) { item.classList.add('open'); }
+    }
+
+    function getCart() {
+        try { return JSON.parse(localStorage.getItem('veloura_cart')) || []; } catch(e) { return []; }
+    }
+    function updateCartCount() {
+        var cart = getCart();
+        var total = cart.reduce(function(sum, item) { return sum + item.qty; }, 0);
+        var countEl = document.getElementById('navCartCount');
+        if (countEl) countEl.textContent = total;
+    }
+    updateCartCount();
+</script>
+</body>
+</html>

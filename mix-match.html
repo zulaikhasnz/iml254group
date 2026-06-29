@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Veloura - Mix &amp; Match</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <style type="text/css">
+        .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+        .nav-logo-circle { width:40px; height:40px; border-radius:50%; overflow:hidden; border:2px solid #c6a96c; flex-shrink:0; background:#fff; display:flex; align-items:center; justify-content:center; }
+        .nav-logo-circle img { width:100%; height:100%; object-fit:cover; display:block; }
+        .nav-logo-text { font-size:1.2rem; font-weight:bold; letter-spacing:2px; color:#f5f0ea; }
+
+        .mm-page-banner { text-align:center; padding:60px 20px 44px; background:#2B0A10; color:var(--camel); }
+        .mm-page-banner .section-label { display:inline-block; font-size:11px; letter-spacing:3px; color:var(--gold); margin-bottom:12px; text-transform:uppercase; }
+        .mm-page-banner h1 { font-size:36px; letter-spacing:6px; font-weight:500; margin-bottom:12px; color:var(--camel); }
+        .mm-page-banner p { font-size:13px; color:rgba(198,179,154,0.7); letter-spacing:1px; }
+        .mm-gold-bar { width:50px; height:1px; background:var(--gold); margin:16px auto 0; }
+
+        .mm-section-banner { text-align:center; padding:56px 20px 40px; color:var(--camel); }
+        .mm-section-banner .section-label { display:inline-block; font-size:11px; letter-spacing:3px; color:var(--gold); margin-bottom:10px; text-transform:uppercase; }
+        .mm-section-banner h2 { font-size:28px; letter-spacing:5px; font-weight:500; margin-bottom:10px; }
+        .mm-section-banner p { font-size:13px; color:rgba(50,30,20,0.75); letter-spacing:1px; }
+        .mm-section-banner .mm-gold-bar { margin-top:14px; }
+
+        .mm-section-banner.casual { background:#C4A882; }
+        .mm-section-banner.casual h2, .mm-section-banner.casual .section-label { color:#2B0A10; }
+        .mm-section-banner.casual .section-label { color:#7a5c2e; }
+        .mm-section-banner.casual p { color:rgba(43,10,16,0.65); }
+        .mm-section-banner.casual .mm-gold-bar { background:#7a5c2e; }
+
+        .mm-section-banner.dinner { background:#5C1A2A; }
+        .mm-section-banner.dinner h2 { color:#f5e6d3; }
+        .mm-section-banner.dinner p { color:rgba(245,230,211,0.65); }
+
+        .mm-section-banner.work { background:#4A3728; }
+        .mm-section-banner.work h2 { color:#f5e6d3; }
+        .mm-section-banner.work p { color:rgba(245,230,211,0.65); }
+
+        .mm-tip-bar { background:var(--rubine); border-top:1px solid rgba(184,146,74,0.3); border-bottom:1px solid rgba(184,146,74,0.3); padding:18px 40px; display:flex; align-items:center; gap:16px; }
+        .mm-tip-label { font-size:10px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; white-space:nowrap; }
+        .mm-tip-sep { width:1px; height:28px; background:rgba(184,146,74,0.35); flex-shrink:0; }
+        .mm-tip-text { font-size:12px; color:rgba(198,179,154,0.85); line-height:1.6; }
+
+        .mm-outfit-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--camel); }
+        .mm-outfit-card { background:var(--tamarind); border:1px solid rgba(184,146,74,0.2); overflow:hidden; transition:border-color 0.3s ease; cursor:pointer; }
+        .mm-outfit-card:hover { border-color:var(--gold); }
+
+        .mm-img-wrap { position:relative; aspect-ratio:3/4; background:#1a0a0d; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+        .mm-img-wrap img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.4s ease; }
+        .mm-outfit-card:hover .mm-img-wrap img { transform:scale(1.04); }
+
+        .mm-img-overlay { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top,rgba(40,11,15,0.92) 0%,transparent 100%); padding:22px 18px 16px; transform:translateY(10px); opacity:0; transition:all 0.3s ease; }
+        .mm-outfit-card:hover .mm-img-overlay { opacity:1; transform:translateY(0); }
+        .mm-img-overlay .ol-label { font-size:10px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; display:block; margin-bottom:5px; }
+        .mm-img-overlay p { font-size:11px; color:rgba(198,179,154,0.8); }
+
+        .mm-card-info { padding:18px 20px 22px; }
+        .mm-look-num { font-size:10px; letter-spacing:3px; color:var(--gold); display:block; margin-bottom:6px; text-transform:uppercase; }
+        .mm-look-name { font-size:15px; letter-spacing:1.5px; color:var(--camel); font-weight:500; margin-bottom:8px; }
+        .mm-gold-rule { width:22px; height:1px; background:var(--gold); margin-bottom:8px; }
+        .mm-look-pieces { font-size:12px; color:rgba(198,179,154,0.55); letter-spacing:0.5px; line-height:1.6; margin-bottom:12px; }
+        .mm-shop-btn { font-size:11px; letter-spacing:2px; color:var(--gold-light); text-transform:uppercase; background:none; border:none; cursor:pointer; font-family:inherit; padding:0; transition:color 0.2s; }
+        .mm-shop-btn:hover { color:var(--gold); }
+        .mm-shop-btn.added { color:#6aaa6a; cursor:default; }
+
+        .mm-page-divider { height:3px; background:linear-gradient(to right,var(--tamarind),var(--gold),var(--tamarind)); }
+
+        @media (max-width:768px) {
+            .mm-outfit-grid { grid-template-columns:1fr; }
+            .mm-tip-bar { flex-direction:column; align-items:flex-start; gap:10px; padding:16px 20px; }
+            .mm-tip-sep { width:28px; height:1px; }
+            .mm-section-banner h2 { font-size:22px; letter-spacing:3px; }
+            .mm-page-banner h1 { font-size:26px; letter-spacing:4px; }
+        }
+        @media (min-width:769px) and (max-width:1024px) {
+            .mm-outfit-grid { grid-template-columns:repeat(2,1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-logo">
+        <div class="nav-logo-circle">
+            <img src="images/logoveloura.jpg" alt="Veloura Logo" />
+        </div>
+        <span class="nav-logo-text">VELOURA</span>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="dropdown">
+            <a href="discover.html" class="dropdown-toggle">Discover Us &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="discover.html#about">About Veloura</a>
+                    <a href="discover.html#mission">Mission &amp; Vision</a>
+                    <a href="discover.html#story">Our Story</a>
+                    <a href="group.html">Our Team</a>
+                </div>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="product.html" class="dropdown-toggle">Product &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="bag.html" class="dropdown-heading">Bags</a>
+                    <a href="shoulder.html">Shoulder Bag</a>
+                    <a href="handheld.html">Handheld</a>
+                </div>
+                <div class="dropdown-group">
+                    <a href="shoes.html" class="dropdown-heading">Shoes</a>
+                    <a href="sneakers.html">Sneakers</a>
+                    <a href="heels.html">Heels</a>
+                </div>
+            </div>
+        </div>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="cart.html" class="cart-icon">&#128722; <span class="cart-count" id="navCartCount">0</span></a>
+    </div>
+</nav>
+
+<div class="mm-page-banner">
+    <span class="section-label">Veloura Style Guide</span>
+    <h1>MIX &amp; MATCH</h1>
+    <p>Curated outfit pairings for every occasion</p>
+    <div class="mm-gold-bar"></div>
+</div>
+
+<!-- ===== CASUAL FIT ===== -->
+<div class="mm-section-banner casual">
+    <span class="section-label">Everyday Looks</span>
+    <h2>CASUAL FIT</h2>
+    <p>Effortless combinations for your everyday wardrobe</p>
+    <div class="mm-gold-bar"></div>
+</div>
+<div class="mm-tip-bar">
+    <span class="mm-tip-label">Styling Tip</span>
+    <div class="mm-tip-sep"></div>
+    <p class="mm-tip-text">Mix neutral tones and light textures for a relaxed yet put-together look. Layer fabrics for easy day-to-night transition.</p>
+</div>
+<div class="mm-outfit-grid">
+
+    <div class="mm-outfit-card">
+        <div class="mm-img-wrap">
+            <img src="images/casuallook1.jpg" alt="Casual Look 01" />
+            <div class="mm-img-overlay">
+                <span class="ol-label">Casual Look 01</span>
+                <p>Tap to shop this look</p>
+            </div>
+        </div>
+        <div class="mm-card-info">
+            <span class="mm-look-num">Look 01</span>
+            <div class="mm-look-name">Weekend Ease</div>
+            <div class="mm-gold-rule"></div>
+            <div class="mm-look-pieces">Modest Abaya &middot; Floral Hijab &middot; Crossbody Bag &middot; Sneakers</div>
+            <button type="button" class="mm-shop-btn" onclick="shopLook(this, 'casual-01')">Shop This Look &#8594;</button>
+        </div>
+    </div>
+
+    <div class="mm-outfit-card">
+        <div class="mm-img-wrap">
+            <img src="images/casuallook2.jpg" alt="Casual Look 02" />
+            <div class="mm-img-overlay">
+                <span class="ol-label">Casual Look 02</span>
+                <p>Tap to shop this look</p>
+            </div>
+        </div>
+        <div class="mm-card-info">
+            <span class="mm-look-num">Look 02</span>
+            <div class="mm-look-name">Soft Sunday</div>
+            <div class="mm-gold-rule"></div>
+            <div class="mm-look-pieces">Blue Hoodie &middot; Black Pants &middot; Pink Shoulder Bag &middot; Block Heels</div>
+            <button type="button" class="mm-shop-btn" onclick="shopLook(this, 'casual-02')">Shop This Look &#8594;</button>
+        </div>
+    </div>
+
+    <div class="mm-outfit-card">
+        <div class="mm-img-wrap">
+            <img src="images/casuallook3.jpg" alt="Casual Look 03" />
+            <div class="mm-img-overlay">
+                <span class="ol-label">Casual Look 03</span>
+                <p>Tap to shop this look</p>
+            </div>
+        </div>
+        <div class="mm-card-info">
+            <span class="mm-look-num">Look 03</span>
+            <div class="mm-look-name">City Stroll</div>
+            <div class="mm-gold-rule"></div>
+            <div class="mm-look-pieces">Floral Top &middot; Taupe Trousers &middot; Maroon Handbag &middot; Ballet Flats</div>
+            <button type="button" class="mm-shop-btn" onclick="shopLook(this, 'casual-03')">Shop This Look &#8594;</button>
+        </div>
+    </div>
+
+</div>
+
+<div class="mm-page-divider"></div>
+
+<!-- ===== DINNER FIT ===== -->
+<div class="mm-section-banner dinner">
+    <span class="section-label">Evening Looks</span>
+    <h2>DINNER FIT</h2>
+    <p>Sophisticated pairings from reservations to after-dinner drinks</p>
+    <div class="mm-gold-bar"></div>
+</div>
+<div class="mm-tip-bar">
+    <span class="mm-tip-label">Styling Tip</span>
+    <div class="mm-tip-sep"></div>
+    <p class="mm-tip-text">Rich tones and structured silhouettes elevate your evening. A statement bag and heels complete the ensemble beautifully.</p>
+</div>
+<div class="mm-outfit-grid">
+
+    <div class="mm-outfit-card">
+        <div class="mm-img-wrap">
+            <img src="images/dinnerlook.jpg" alt="Dinner Look 01" />
+            <div class="mm-img-overlay">
+                <span class="ol-label">Dinner Look 01</span>
+                <p>Tap to shop this look</p>
+            </div>
+        </div>
+        <div class="mm-card-info">
+            <span class="mm-look-num">Look 01</span>
+            <div class="mm-look-name">Noir Evening</div>
+            <div class="mm-gold-rule"></div>
+            <div class="mm-look-pieces">Black Striped Tunic &middot; Wide Pants &middot; Maroon Bag &middot; White Flats</div>
+            <button type="button" class="mm-shop-btn" onclick="shopLook(this, 'dinner-01')">Shop This Look &#8594;</button>
+        </div>
+    </div>
+
+    <div class="mm-outfit-card">
+        <div class="mm-img-wrap">
+            <img src="images/dinnerlook2.jpg" alt="Dinner Look 02" />
+            <div class="mm-img-overlay">
+                <span class="ol-label">Dinner Look 02</span>
+                <p>Tap to shop this look</p>
+            </div>
+        </div>
+        <div class="mm-card-info">
+            <span class="mm-look-num">Look 02</span>
+            <div class="mm-look-name">Daily Style</div>
+            <div class="mm-gold-rule"></div>
+            <div class="mm-look-pieces">Black Co-ord &middot; Maroon Drawstring Bag &middot; Maroon Heels</div>
+            <button type="button" class="mm-shop-btn" onclick="shopLook(this, 'dinner-02')">Shop This Look &#8594;</button>
+        </div>
+    </div>
+
+    <div class="mm-outfit-card">
+        <div class="mm-img-wrap">
+            <img src="images/dinnerlook3.jpg" alt="Dinner Look 03" />
+            <div class="mm-img-overlay">
+                <span class="ol-label">Dinner Look 03</span>
+                <p>Tap to shop this look</p>
+            </div>
+        </div>
+        <div class="mm-card-info">
+            <span class="mm-look-num">Look 03</span>
+            <div class="mm-look-name">Golden Hour</div>
+            <div class="mm-gold-rule"></div>
+            <div class="mm-look-pieces">Floral Top &middot; Beige Trousers &middot; Maroon Handbag &middot; Black Kitten Heels</div>
+            <button type="button" class="mm-shop-btn" onclick="shopLook(this, 'dinner-03')">Shop This Look &#8594;</button>
+        </div>
+    </div>
+
+</div>
+
+<div class="mm-page-divider"></div>
+
+<!-- ===== WORK FIT ===== -->
+<div class="mm-section-banner work">
+    <span class="section-label">Office Looks</span>
+    <h2>WORK FIT</h2>
+    <p>Polished pairings that command the room &mdash; boardroom to client meetings</p>
+    <div class="mm-gold-bar"></div>
+</div>
+<div class="mm-tip-bar">
+    <span class="mm-tip-label">Styling Tip</span>
+    <div class="mm-tip-sep"></div>
+    <p class="mm-tip-text">Structured silhouettes and classic tones project confidence. A structured tote and low heels balance professionalism with comfort.</p>
+</div>
+<div class="mm-outfit-grid">
+
+    <div class="mm-outfit-card">
+        <div class="mm-img-wrap">
+            <img src="images/worklook1.jpg" alt="Work Look 01" />
+            <div class="mm-img-overlay">
+                <span class="ol-label">Work Look 01</span>
+                <p>Tap to shop this look</p>
+            </div>
+        </div>
+        <div class="mm-card-info">
+            <span class="mm-look-num">Look 01</span>
+            <div class="mm-look-name">Power Hour</div>
+            <div class="mm-gold-rule"></div>
+            <div class="mm-look-pieces">Black Striped Tunic &middot; Tailored Pants &middot; Maroon Bag &middot; Red Pointy Flats</div>
+            <button type="button" class="mm-shop-btn" onclick="shopLook(this, 'work-01')">Shop This Look &#8594;</button>
+        </div>
+    </div>
+
+    <div class="mm-outfit-card">
+        <div class="mm-img-wrap">
+            <img src="images/worklook2.jpg" alt="Work Look 02" />
+            <div class="mm-img-overlay">
+                <span class="ol-label">Work Look 02</span>
+                <p>Tap to shop this look</p>
+            </div>
+        </div>
+        <div class="mm-card-info">
+            <span class="mm-look-num">Look 02</span>
+            <div class="mm-look-name">Boardroom Chic</div>
+            <div class="mm-gold-rule"></div>
+            <div class="mm-look-pieces">Cream Ballet Flats &middot; Pink Quilted Bag &middot; Smart Watch</div>
+            <button type="button" class="mm-shop-btn" onclick="shopLook(this, 'work-02')">Shop This Look &#8594;</button>
+        </div>
+    </div>
+
+    <div class="mm-outfit-card">
+        <div class="mm-img-wrap">
+            <img src="images/worklook3.jpg" alt="Work Look 03" />
+            <div class="mm-img-overlay">
+                <span class="ol-label">Work Look 03</span>
+                <p>Tap to shop this look</p>
+            </div>
+        </div>
+        <div class="mm-card-info">
+            <span class="mm-look-num">Look 03</span>
+            <div class="mm-look-name">Sharp &amp; Sleek</div>
+            <div class="mm-gold-rule"></div>
+            <div class="mm-look-pieces">Black Patent Heels &middot; Maroon Handheld Bag &middot; Floral Accent</div>
+            <button type="button" class="mm-shop-btn" onclick="shopLook(this, 'work-03')">Shop This Look &#8594;</button>
+        </div>
+    </div>
+
+</div>
+
+<footer class="site-footer">
+    <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover Us</a>
+        <a href="product.html">Product</a>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="footer-col">
+        <h4>CUSTOMER SERVICE</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+        <h4>ABOUT</h4>
+        <a href="discover.html#story">Our Story</a>
+        <a href="group.html">Our Team</a>
+    </div>
+    <div class="footer-col">
+        <h4>FOLLOW US</h4>
+        <a href="https://www.instagram.com/veloura_0fficixal?igsh=MXNzbzZ3d2x5OW8zOQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@veloura_0fficixal?_r=1&amp;_t=ZS-97FjYYXjdno" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://youtube.com/@veloureofficial-s3d?si=jYcmh6d1OnVxv0ld" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+    <div class="footer-col">
+        <h4>OPERATION HOURS</h4>
+        <p>Monday &#8211; Friday: 9:00 AM &#8211; 12:30 AM</p>
+        <p>Saturday &#8211; Sunday: 10:00 AM &#8211; 1:00 AM</p>
+        <p>Public Holidays: 11:00 AM &#8211; 8:00 PM</p>
+        <p id="storeStatus" class="store-status">Checking status...</p>
+    </div>
+</footer>
+
+<div id="closedModal" class="modal-overlay">
+    <div class="modal-box">
+        <h3>We're Currently Closed</h3>
+        <p>Thank you for visiting Veloura! Our store is closed at the moment.</p>
+        <p class="modal-hours">We'll be back during our operating hours:</p>
+        <p>Mon&#8211;Fri: 9AM&#8211;12:30AM &#160;|&#160; Sat&#8211;Sun: 10AM&#8211;1:00AM</p>
+        <button type="button" id="closeModalBtn" class="btn-modal-close">Continue Browsing</button>
+    </div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+
+// ── Cart helpers ──────────────────────────────────────────────
+function getCart() {
+    try { return JSON.parse(localStorage.getItem('veloura_cart')) || []; } catch(e) { return []; }
+}
+function saveCart(cart) {
+    localStorage.setItem('veloura_cart', JSON.stringify(cart));
+}
+function updateCartCount() {
+    var cart = getCart();
+    var total = cart.reduce(function(sum, item) { return sum + item.qty; }, 0);
+    var countEl = document.getElementById('navCartCount');
+    if (countEl) countEl.textContent = total;
+}
+function pushItem(cart, item) {
+    var existing = cart.find(function(c) {
+        return c.name === item.name && c.colour === item.colour && c.size === item.size;
+    });
+    if (existing) { existing.qty += 1; } else { cart.push(item); }
+}
+
+// ── Look product data ─────────────────────────────────────────
+// Updated prices:
+// Heels  — Celeste: RM85 | Aurelia: RM85 | Seraphina: RM45
+// Sneakers — Nova: RM65 | Pulse: RM130 | Horizon: RM150
+var LOOKS = {
+    'casual-01': [
+        { name: 'VELOURA SNEAKERS \u2014 NOVA',   price: 65,  colour: 'Grey',   size: '38', image: 'images/nova1.jpg' },
+        { name: 'GABRIELLA SHOULDER BAG',          price: 109, colour: 'Beige',  size: '',   image: 'images/gabriella2.jpg' }
+    ],
+    'casual-02': [
+        { name: 'VELOURA SNEAKERS \u2014 NOVA',   price: 65,  colour: 'Grey',   size: '38', image: 'images/nova1.jpg' },
+        { name: 'GABRIELLA SHOULDER BAG',          price: 109, colour: 'Beige',  size: '',   image: 'images/gabriella2.jpg' }
+    ],
+    'casual-03': [
+        { name: 'VELOURA HEELS \u2014 CELESTE',   price: 85,  colour: 'White',  size: '37', image: 'images/celeste1.jpg' },
+        { name: 'VION SHOULDER BAG',               price: 99, colour: 'Maroon', size: '',   image: 'images/shoulder-vion-maroon.jpg' }
+    ],
+    'dinner-01': [
+        { name: 'VELOURA HEELS \u2014 AURELIA',   price: 85,  colour: 'Pink',   size: '37', image: 'images/aurelia1.jpg' },
+        { name: 'JANE SHOULDER BAG',               price: 89, colour: 'Pink',   size: '',   image: 'images/shoulder-jane-pink.jpg' }
+    ],
+    'dinner-02': [
+        { name: 'VELOURA HEELS \u2014 CELESTE',   price: 85,  colour: 'Brown',  size: '37', image: 'images/celeste2.jpg' },
+        { name: 'VION SHOULDER BAG',               price: 99, colour: 'Maroon', size: '',   image: 'images/shoulder-vion-maroon.jpg' }
+    ],
+    'dinner-03': [
+        { name: 'VELOURA HEELS \u2014 CELESTE',   price: 85,  colour: 'White',  size: '37', image: 'images/celeste1.jpg' },
+        { name: 'JANE SHOULDER BAG',               price: 89, colour: 'Pink',   size: '',   image: 'images/shoulder-jane-pink.jpg' }
+    ],
+    'work-01': [
+        { name: 'VION SHOULDER BAG',               price: 289, colour: 'Maroon', size: '',   image: 'images/shoulder-vion-maroon.jpg' },
+        { name: 'VELOURA HEELS \u2014 CELESTE',   price: 85,  colour: 'Brown',  size: '37', image: 'images/celeste2.jpg' }
+    ],
+    'work-02': [
+        { name: 'VELOURA HEELS \u2014 AURELIA',   price: 85,  colour: 'Pink',   size: '37', image: 'images/aurelia1.jpg' },
+        { name: 'JANE SHOULDER BAG',               price: 259, colour: 'Pink',   size: '',   image: 'images/shoulder-jane-pink.jpg' }
+    ],
+    'work-03': [
+        { name: 'VION SHOULDER BAG',               price: 289, colour: 'Maroon', size: '',   image: 'images/shoulder-vion-maroon.jpg' },
+        { name: 'VELOURA HEELS \u2014 SERAPHINA', price: 45,  colour: 'Black',  size: '37', image: 'images/seraphina1.jpg' }
+    ]
+};
+
+// ── Shop This Look ────────────────────────────────────────────
+function shopLook(btn, lookId) {
+    var items = LOOKS[lookId];
+    if (!items) return;
+    var cart = getCart();
+    items.forEach(function(item) {
+        pushItem(cart, { name: item.name, price: item.price, colour: item.colour, size: item.size, image: item.image, qty: 1 });
+    });
+    saveCart(cart);
+    updateCartCount();
+    btn.textContent = '\u2713 Added to Cart';
+    btn.classList.add('added');
+    btn.disabled = true;
+}
+
+// ── Store status ──────────────────────────────────────────────
+function updateStoreStatus() {
+    var now = new Date();
+    var day = now.getDay();
+    var hours = now.getHours();
+    var minutes = now.getMinutes();
+    var currentTime = hours + (minutes / 60);
+    if (hours < 2) { currentTime = currentTime + 24; }
+    var openTime, closeTime;
+    if (day === 0 || day === 6) { openTime = 10; closeTime = 25; }
+    else { openTime = 9; closeTime = 24.5; }
+    var statusEl = document.getElementById('storeStatus');
+    var isOpen = currentTime >= openTime && currentTime < closeTime;
+    if (statusEl) {
+        if (isOpen) { statusEl.textContent = 'OPEN NOW'; statusEl.className = 'store-status open'; }
+        else { statusEl.textContent = 'CLOSED NOW'; statusEl.className = 'store-status closed'; }
+    }
+    return isOpen;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    updateCartCount();
+    var isOpen = updateStoreStatus();
+    var modal = document.getElementById('closedModal');
+    var closeBtn = document.getElementById('closeModalBtn');
+    if (!isOpen && modal) { modal.className = modal.className + ' show'; }
+    if (closeBtn && modal) {
+        closeBtn.addEventListener('click', function() {
+            modal.className = modal.className.replace(' show', '');
+        });
+    }
+    setInterval(updateStoreStatus, 60000);
+});
+//]]>
+</script>
+</body>
+</html>

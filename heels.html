@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index,follow" />
+  <meta name="keywords" content="Veloura, heels" />
+  <meta name="description" content="Veloura - Heels Collection" />
+  <meta name="author" content="Group Project IML254" />
+  <title>Veloura - Heels</title>
+  <link rel="stylesheet" type="text/css" href="style.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-logo">VELOURA</div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="dropdown">
+            <a href="discover.html" class="dropdown-toggle">Discover Us &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="discover.html#about">About Veloura</a>
+                    <a href="discover.html#mission">Mission &amp; Vision</a>
+                    <a href="discover.html#story">Our Story</a>
+                    <a href="group.html">Our Team</a>
+                </div>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="product.html" class="dropdown-toggle">Product &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="bag.html" class="dropdown-heading">Bags</a>
+                    <a href="shoulder.html">Shoulder Bag</a>
+                    <a href="handheld.html">Handheld</a>
+                </div>
+                <div class="dropdown-group">
+                    <a href="shoes.html" class="dropdown-heading">Shoes</a>
+                    <a href="sneakers.html">Sneakers</a>
+                    <a href="heels.html">Heels</a>
+                </div>
+            </div>
+        </div>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="cart.html" class="cart-icon">&#128722; <span class="cart-count" id="navCartCount">0</span></a>
+    </div>
+</nav>
+
+<!-- Page Banner -->
+<section class="page-banner">
+  <span class="section-label">VELOURA COLLECTION</span>
+  <h1>HEELS</h1>
+  <p>Elegant steps for every occasion &#8212; crafted to elevate every look</p>
+</section>
+
+<!-- Product Nav -->
+<nav class="product-nav">
+  <a href="#celeste">Celeste</a>
+  <a href="#aurelia">Aurelia</a>
+  <a href="#seraphina">Seraphina</a>
+</nav>
+
+<!-- ═══ PRODUCT 1: CELESTE ═══ -->
+<div class="product-divider" id="celeste">
+  <span class="num">01</span>
+  <h2>CELESTE</h2>
+</div>
+<div class="pd-layout">
+  <div class="pd-gallery">
+    <div class="pd-main-image">
+      <img id="celeste-mainImg" src="images/celeste1.jpg" alt="Heels Celeste" />
+      <button class="pd-gallery-nav prev" onclick="changeSlide('celeste',-1)">&#8249;</button>
+      <button class="pd-gallery-nav next" onclick="changeSlide('celeste',1)">&#8250;</button>
+    </div>
+    <div class="pd-thumbnails">
+      <img class="pd-thumb active" src="images/celeste1.jpg" alt="Celeste - White" onclick="setThumb('celeste',this,'images/celeste1.jpg')" />
+      <img class="pd-thumb" src="images/celeste2.jpg" alt="Celeste - Brown" onclick="setThumb('celeste',this,'images/celeste2.jpg')" />
+    </div>
+  </div>
+  <div class="pd-info">
+    <div class="pd-category-label">HEELS / VELOURA</div>
+    <span class="pd-badge">NEW ARRIVAL</span>
+    <h1 class="pd-title">VELOURA HEELS &#8212; CELESTE</h1>
+    <div class="pd-price">RM85.00</div>
+    <div class="pd-divider"></div>
+    <div class="pd-option-label">Colour &#160;<span id="celeste-colourName">White</span></div>
+    <div class="pd-colours">
+      <button class="pd-colour-btn active" style="background:#F5F0E8; border:1px solid #ccc;" title="White" onclick="selectColour('celeste',this,'White','images/celeste1.jpg')"></button>
+      <button class="pd-colour-btn" style="background:#7B4A2D;" title="Brown" onclick="selectColour('celeste',this,'Brown','images/celeste2.jpg')"></button>
+    </div>
+    <div class="pd-option-label" style="margin-top:4px;">Size (EU)</div>
+    <div class="pd-sizes">
+      <button class="pd-size-btn" onclick="selectSize(this)">35</button>
+      <button class="pd-size-btn" onclick="selectSize(this)">36</button>
+      <button class="pd-size-btn active" onclick="selectSize(this)">37</button>
+      <button class="pd-size-btn" onclick="selectSize(this)">38</button>
+      <button class="pd-size-btn" onclick="selectSize(this)">39</button>
+    </div>
+    <div class="pd-cta-group">
+      <button class="pd-btn-cart" onclick="addToCart(this)">ADD TO CART</button>
+      <button class="pd-btn-wishlist">&#9825; &#160;ADD TO WISHLIST</button>
+    </div>
+    <div class="pd-shipping-note">&#128666; &#160;Free shipping on orders above RM200</div>
+    <div class="pd-divider"></div>
+    <div class="pd-tabs">
+      <button class="pd-tab-btn active" onclick="switchTab(this,'celeste-details')">Details</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'celeste-care')">Info &amp; Care</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'celeste-shipping')">Shipping</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'celeste-returns')">Returns</button>
+    </div>
+    <div id="celeste-details" class="pd-tab-content active">
+      <p>Celeste is a timeless stiletto heel designed for effortless elegance. Its sleek pointed toe and slim heel create a flattering silhouette that transitions seamlessly from office to evening.</p>
+      <p>Finished in smooth vegan leather with discreet gold-tone hardware, Celeste is the heel you reach for when you want to make an impression.</p>
+      <ul>
+        <li>Smooth vegan leather upper</li>
+        <li>Pointed toe silhouette</li>
+        <li>8 cm stiletto heel</li>
+        <li>Cushioned insole for all-day comfort</li>
+        <li>Available in White and Brown</li>
+      </ul>
+    </div>
+    <div id="celeste-care" class="pd-tab-content">
+      <ul>
+        <li>Wipe clean with a soft dry cloth after each wear</li>
+        <li>Avoid prolonged exposure to moisture or direct sunlight</li>
+        <li>Store in the dust bag provided when not in use</li>
+        <li>Use a vegan leather conditioner to maintain suppleness</li>
+        <li>Do not submerge in water</li>
+      </ul>
+    </div>
+    <div id="celeste-shipping" class="pd-tab-content">
+      <p>Standard delivery within Peninsular Malaysia takes 3 &#8211; 5 working days. East Malaysia may take 5 &#8211; 8 working days.</p>
+      <ul>
+        <li>Free shipping on orders above RM200</li>
+        <li>Standard: RM8 (Peninsular) / RM15 (East Malaysia)</li>
+        <li>Orders placed before 12 PM dispatched same business day</li>
+      </ul>
+    </div>
+    <div id="celeste-returns" class="pd-tab-content">
+      <p>We accept returns within 14 days of delivery, provided the item is unworn and in original packaging.</p>
+      <ul>
+        <li>Items marked Final Sale are non-returnable</li>
+        <li>Contact returns@veloura.my to initiate a return</li>
+        <li>Refunds processed within 7 &#8211; 10 business days</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="product-section-gap"></div>
+
+<!-- ═══ PRODUCT 2: AURELIA ═══ -->
+<div class="product-divider" id="aurelia">
+  <span class="num">02</span>
+  <h2>AURELIA</h2>
+</div>
+<div class="pd-layout">
+  <div class="pd-gallery">
+    <div class="pd-main-image">
+      <img id="aurelia-mainImg" src="images/aurelia1.jpg" alt="Heels Aurelia" />
+      <button class="pd-gallery-nav prev" onclick="changeSlide('aurelia',-1)">&#8249;</button>
+      <button class="pd-gallery-nav next" onclick="changeSlide('aurelia',1)">&#8250;</button>
+    </div>
+    <div class="pd-thumbnails">
+      <img class="pd-thumb active" src="images/aurelia1.jpg" alt="Aurelia - Pink" onclick="setThumb('aurelia',this,'images/aurelia1.jpg')" />
+      <img class="pd-thumb" src="images/aurelia2.jpg" alt="Aurelia - Khaki" onclick="setThumb('aurelia',this,'images/aurelia2.jpg')" />
+    </div>
+  </div>
+  <div class="pd-info">
+    <div class="pd-category-label">HEELS / VELOURA</div>
+    <span class="pd-badge">BESTSELLER</span>
+    <h1 class="pd-title">VELOURA HEELS &#8212; AURELIA</h1>
+    <div class="pd-price">RM85.00</div>
+    <div class="pd-divider"></div>
+    <div class="pd-option-label">Colour &#160;<span id="aurelia-colourName">Pink</span></div>
+    <div class="pd-colours">
+      <button class="pd-colour-btn active" style="background:#E8B4B8;" title="Pink" onclick="selectColour('aurelia',this,'Pink','images/aurelia1.jpg')"></button>
+      <button class="pd-colour-btn" style="background:#C2B280;" title="Khaki" onclick="selectColour('aurelia',this,'Khaki','images/aurelia2.jpg')"></button>
+    </div>
+    <div class="pd-option-label" style="margin-top:4px;">Size (EU)</div>
+    <div class="pd-sizes">
+      <button class="pd-size-btn" onclick="selectSize(this)">35</button>
+      <button class="pd-size-btn" onclick="selectSize(this)">36</button>
+      <button class="pd-size-btn active" onclick="selectSize(this)">37</button>
+      <button class="pd-size-btn" onclick="selectSize(this)">38</button>
+      <button class="pd-size-btn unavailable" onclick="return false;">39</button>
+    </div>
+    <div class="pd-cta-group">
+      <button class="pd-btn-cart" onclick="addToCart(this)">ADD TO CART</button>
+      <button class="pd-btn-wishlist">&#9825; &#160;ADD TO WISHLIST</button>
+    </div>
+    <div class="pd-shipping-note">&#128666; &#160;Free shipping on orders above RM200</div>
+    <div class="pd-divider"></div>
+    <div class="pd-tabs">
+      <button class="pd-tab-btn active" onclick="switchTab(this,'aurelia-details')">Details</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'aurelia-care')">Info &amp; Care</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'aurelia-shipping')">Shipping</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'aurelia-returns')">Returns</button>
+    </div>
+    <div id="aurelia-details" class="pd-tab-content active">
+      <p>Aurelia is a block-heel mule that balances comfort with sophistication. The open-back design and square toe give it a contemporary edge, while the substantial heel height offers stability without sacrificing elegance.</p>
+      <p>A Veloura bestseller &#8212; once you wear Aurelia, you&#8217;ll understand why.</p>
+      <ul>
+        <li>Textured vegan leather upper</li>
+        <li>Square toe, open-back mule silhouette</li>
+        <li>6 cm block heel for comfort and stability</li>
+        <li>Padded footbed with arch support</li>
+        <li>Available in Pink and Khaki</li>
+      </ul>
+    </div>
+    <div id="aurelia-care" class="pd-tab-content">
+      <ul>
+        <li>Wipe clean with a soft dry cloth after each wear</li>
+        <li>Avoid prolonged exposure to moisture or direct sunlight</li>
+        <li>Store in the dust bag provided when not in use</li>
+        <li>Use a vegan leather conditioner to maintain suppleness</li>
+        <li>Do not submerge in water</li>
+      </ul>
+    </div>
+    <div id="aurelia-shipping" class="pd-tab-content">
+      <p>Standard delivery within Peninsular Malaysia takes 3 &#8211; 5 working days. East Malaysia may take 5 &#8211; 8 working days.</p>
+      <ul>
+        <li>Free shipping on orders above RM200</li>
+        <li>Standard: RM8 (Peninsular) / RM15 (East Malaysia)</li>
+        <li>Orders placed before 12 PM dispatched same business day</li>
+      </ul>
+    </div>
+    <div id="aurelia-returns" class="pd-tab-content">
+      <p>We accept returns within 14 days of delivery, provided the item is unworn and in original packaging.</p>
+      <ul>
+        <li>Items marked Final Sale are non-returnable</li>
+        <li>Contact returns@veloura.my to initiate a return</li>
+        <li>Refunds processed within 7 &#8211; 10 business days</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="product-section-gap"></div>
+
+<!-- ═══ PRODUCT 3: SERAPHINA ═══ -->
+<div class="product-divider" id="seraphina">
+  <span class="num">03</span>
+  <h2>SERAPHINA</h2>
+</div>
+<div class="pd-layout">
+  <div class="pd-gallery">
+    <div class="pd-main-image">
+      <img id="seraphina-mainImg" src="images/seraphina1.jpg" alt="Heels Seraphina" />
+      <button class="pd-gallery-nav prev" onclick="changeSlide('seraphina',-1)">&#8249;</button>
+      <button class="pd-gallery-nav next" onclick="changeSlide('seraphina',1)">&#8250;</button>
+    </div>
+    <div class="pd-thumbnails">
+      <img class="pd-thumb active" src="images/seraphina1.jpg" alt="Seraphina - Black" onclick="setThumb('seraphina',this,'images/seraphina1.jpg')" />
+      <img class="pd-thumb" src="images/seraphina2.jpg" alt="Seraphina - Pink" onclick="setThumb('seraphina',this,'images/seraphina2.jpg')" />
+    </div>
+  </div>
+  <div class="pd-info">
+    <div class="pd-category-label">HEELS / VELOURA</div>
+    <span class="pd-badge">LIMITED</span>
+    <h1 class="pd-title">VELOURA HEELS &#8212; SERAPHINA</h1>
+    <div class="pd-price">RM45.00</div>
+    <div class="pd-divider"></div>
+    <div class="pd-option-label">Colour &#160;<span id="seraphina-colourName">Black</span></div>
+    <div class="pd-colours">
+      <button class="pd-colour-btn active" style="background:#1a1a1a;" title="Black" onclick="selectColour('seraphina',this,'Black','images/seraphina1.jpg')"></button>
+      <button class="pd-colour-btn" style="background:#E8B4B8;" title="Pink" onclick="selectColour('seraphina',this,'Pink','images/seraphina2.jpg')"></button>
+    </div>
+    <div class="pd-option-label" style="margin-top:4px;">Size (EU)</div>
+    <div class="pd-sizes">
+      <button class="pd-size-btn unavailable" onclick="return false;">35</button>
+      <button class="pd-size-btn" onclick="selectSize(this)">36</button>
+      <button class="pd-size-btn active" onclick="selectSize(this)">37</button>
+      <button class="pd-size-btn" onclick="selectSize(this)">38</button>
+      <button class="pd-size-btn unavailable" onclick="return false;">39</button>
+    </div>
+    <div class="pd-cta-group">
+      <button class="pd-btn-cart" onclick="addToCart(this)">ADD TO CART</button>
+      <button class="pd-btn-wishlist">&#9825; &#160;ADD TO WISHLIST</button>
+    </div>
+    <div class="pd-shipping-note">&#128666; &#160;Free shipping on orders above RM200</div>
+    <div class="pd-divider"></div>
+    <div class="pd-tabs">
+      <button class="pd-tab-btn active" onclick="switchTab(this,'seraphina-details')">Details</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'seraphina-care')">Info &amp; Care</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'seraphina-shipping')">Shipping</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'seraphina-returns')">Returns</button>
+    </div>
+    <div id="seraphina-details" class="pd-tab-content active">
+      <p>Seraphina is Veloura&#8217;s most coveted heel &#8212; a limited-edition ankle-strap sandal with hand-stitched detailing and a sculptural kitten heel. Equal parts art and footwear.</p>
+      <p>In bold Black or soft Pink, Seraphina pairs beautifully with everything from flowing midi dresses to tailored trousers.</p>
+      <ul>
+        <li>Hand-stitched vegan leather upper</li>
+        <li>Ankle-strap with gold-tone buckle closure</li>
+        <li>5 cm sculptural kitten heel</li>
+        <li>Leather-lined footbed for comfort</li>
+        <li>Available in Black and Pink</li>
+      </ul>
+    </div>
+    <div id="seraphina-care" class="pd-tab-content">
+      <ul>
+        <li>Wipe clean with a soft dry cloth after each wear</li>
+        <li>Avoid prolonged exposure to moisture or direct sunlight</li>
+        <li>Store in the dust bag provided when not in use</li>
+        <li>Use a vegan leather conditioner to maintain suppleness</li>
+        <li>Do not submerge in water</li>
+      </ul>
+    </div>
+    <div id="seraphina-shipping" class="pd-tab-content">
+      <p>Standard delivery within Peninsular Malaysia takes 3 &#8211; 5 working days. East Malaysia may take 5 &#8211; 8 working days.</p>
+      <ul>
+        <li>Free shipping on orders above RM200</li>
+        <li>Standard: RM8 (Peninsular) / RM15 (East Malaysia)</li>
+        <li>Orders placed before 12 PM dispatched same business day</li>
+      </ul>
+    </div>
+    <div id="seraphina-returns" class="pd-tab-content">
+      <p>We accept returns within 14 days of delivery, provided the item is unworn and in original packaging.</p>
+      <ul>
+        <li>Items marked Final Sale are non-returnable</li>
+        <li>Contact returns@veloura.my to initiate a return</li>
+        <li>Refunds processed within 7 &#8211; 10 business days</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover Us</a>
+        <a href="product.html">Product</a>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="footer-col">
+        <h4>CUSTOMER SERVICE</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+        <h4>ABOUT</h4>
+        <a href="discover.html#story">Our Story</a>
+        <a href="group.html">Our Team</a>
+    </div>
+    <div class="footer-col">
+        <h4>FOLLOW US</h4>
+        <a href="https://www.instagram.com/veloura_0fficixal?igsh=MXNzbzZ3d2x5OW8zOQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@veloura_0fficixal?_r=1&amp;_t=ZS-97FjYYXjdno" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://youtube.com/@veloureofficial-s3d?si=jYcmh6d1OnVxv0ld" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+    <div class="footer-col">
+        <h4>OPERATION HOURS</h4>
+        <p>Monday &#8211; Friday: 9:00 AM &#8211; 12:30 AM</p>
+        <p>Saturday &#8211; Sunday: 10:00 AM &#8211; 1:00 AM</p>
+        <p>Public Holidays: 11:00 AM &#8211; 8:00 PM</p>
+        <p id="storeStatus" class="store-status">Checking status...</p>
+    </div>
+</footer>
+
+<script type="text/javascript">
+  var thumbState = { celeste: 0, aurelia: 0, seraphina: 0 };
+
+  function setThumb(product, el, src) {
+    var wrap = el.parentNode;
+    var thumbs = wrap.getElementsByTagName('img');
+    for (var i = 0; i < thumbs.length; i++) {
+      thumbs[i].className = 'pd-thumb';
+    }
+    el.className = 'pd-thumb active';
+    document.getElementById(product + '-mainImg').src = src;
+    var arr = Array.prototype.slice.call(thumbs);
+    thumbState[product] = arr.indexOf(el);
+  }
+
+  function changeSlide(product, dir) {
+    var mainImg = document.getElementById(product + '-mainImg');
+    var wrap = mainImg.parentNode.parentNode.getElementsByClassName('pd-thumbnails')[0];
+    var thumbs = Array.prototype.slice.call(wrap.getElementsByTagName('img'));
+    thumbState[product] = (thumbState[product] + dir + thumbs.length) % thumbs.length;
+    setThumb(product, thumbs[thumbState[product]], thumbs[thumbState[product]].src);
+  }
+
+  function selectColour(product, btn, name, imgSrc) {
+    var siblings = btn.parentNode.getElementsByTagName('button');
+    for (var i = 0; i < siblings.length; i++) {
+      siblings[i].className = 'pd-colour-btn';
+    }
+    btn.className = 'pd-colour-btn active';
+    document.getElementById(product + '-colourName').textContent = name;
+    document.getElementById(product + '-mainImg').src = imgSrc;
+  }
+
+  function selectSize(btn) {
+    var siblings = btn.parentNode.getElementsByTagName('button');
+    for (var i = 0; i < siblings.length; i++) {
+      if (siblings[i].className.indexOf('unavailable') === -1) {
+        siblings[i].className = 'pd-size-btn';
+      }
+    }
+    btn.className = 'pd-size-btn active';
+  }
+
+  function switchTab(btn, tabId) {
+    var infoPanel = btn.parentNode.parentNode;
+    var tabBtns = infoPanel.getElementsByClassName('pd-tab-btn');
+    var tabContents = infoPanel.getElementsByClassName('pd-tab-content');
+    for (var i = 0; i < tabBtns.length; i++) { tabBtns[i].className = 'pd-tab-btn'; }
+    for (var j = 0; j < tabContents.length; j++) { tabContents[j].className = 'pd-tab-content'; }
+    btn.className = 'pd-tab-btn active';
+    document.getElementById(tabId).className = 'pd-tab-content active';
+  }
+
+  function getCart() {
+    try { return JSON.parse(localStorage.getItem('veloura_cart')) || []; } catch(e) { return []; }
+  }
+
+  function saveCart(cart) {
+    localStorage.setItem('veloura_cart', JSON.stringify(cart));
+  }
+
+  function updateCartCount() {
+    var cart = getCart();
+    var total = cart.reduce(function(sum, item) { return sum + item.qty; }, 0);
+    var countEl = document.getElementById('navCartCount');
+    if (countEl) countEl.textContent = total;
+  }
+
+  function addToCart(btn) {
+    var infoDiv = btn.closest('.pd-info');
+    var productName = infoDiv.querySelector('.pd-title').textContent.trim();
+    var priceText = infoDiv.querySelector('.pd-price').textContent.trim();
+    var price = parseFloat(priceText.replace('RM', '').replace(',', ''));
+    var selectedColour = infoDiv.querySelector('[id$="-colourName"]').textContent.trim();
+    var selectedSize = infoDiv.querySelector('.pd-size-btn.active');
+    var size = selectedSize ? selectedSize.textContent.trim() : '37';
+    var image = btn.closest('.pd-layout').querySelector('.pd-main-image img').src;
+
+    var cart = getCart();
+    var existing = cart.find(function(item) {
+      return item.name === productName && item.colour === selectedColour && item.size === size;
+    });
+
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ name: productName, price: price, colour: selectedColour, size: size, image: image, qty: 1 });
+    }
+
+    saveCart(cart);
+    updateCartCount();
+
+    var original = btn.textContent;
+    btn.textContent = '\u2713 ADDED TO CART';
+    btn.style.background = '#3a6b3a';
+    setTimeout(function() { btn.textContent = original; btn.style.background = ''; }, 2000);
+  }
+
+  updateCartCount();
+</script>
+
+</body>
+</html>

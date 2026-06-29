@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="index,follow" />
+    <meta name="keywords" content="Veloura, about us, mission, vision, our story" />
+    <meta name="description" content="Veloura - Discover Us, About Veloura, Mission and Vision, Our Story" />
+    <meta name="author" content="Group Project IML254" />
+    <title>Veloura - Discover Us</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <style type="text/css">
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .nav-logo-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #c6a96c;
+            flex-shrink: 0;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .nav-logo-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #f5f0ea;
+        }
+        /* Modal styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal-box {
+            background: #fff;
+            padding: 40px 32px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            border-radius: 4px;
+        }
+        .modal-box h3 {
+            margin-bottom: 12px;
+            color: #280b0f;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+        .modal-box p { color: #555; margin-bottom: 8px; font-size: 0.95rem; }
+        .modal-hours { font-weight: bold; color: #6d3a3c; }
+        .btn-modal-close {
+            margin-top: 18px;
+            padding: 10px 28px;
+            background: #6d3a3c;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+        .btn-modal-close:hover { background: #280b0f; }
+        .store-status { font-weight: bold; margin-top: 6px; }
+        .store-status.open { color: #2e7d32; }
+        .store-status.closed { color: #c62828; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-logo">
+        <div class="nav-logo-circle">
+            <img src="images/logoveloura.jpg" alt="Veloura Logo" />
+        </div>
+        <span class="nav-logo-text">VELOURA</span>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="dropdown">
+            <a href="discover.html" class="dropdown-toggle">Discover Us &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="discover.html#about">About Veloura</a>
+                    <a href="discover.html#mission">Mission &amp; Vision</a>
+                    <a href="discover.html#story">Our Story</a>
+                    <a href="group.html">Our Team</a>
+                </div>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="product.html" class="dropdown-toggle">Product &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="bag.html" class="dropdown-heading">Bags</a>
+                    <a href="shoulder.html">Shoulder Bag</a>
+                    <a href="handheld.html">Handheld</a>
+                </div>
+                <div class="dropdown-group">
+                    <a href="shoes.html" class="dropdown-heading">Shoes</a>
+                    <a href="sneakers.html">Sneakers</a>
+                    <a href="heels.html">Heels</a>
+                </div>
+            </div>
+        </div>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="cart.html" class="cart-icon">&#128722; <span class="cart-count" id="navCartCount">0</span></a>
+    </div>
+</nav>
+
+<section class="page-banner">
+    <h1>DISCOVER US</h1>
+    <p>The story behind Veloura</p>
+</section>
+
+<!-- ABOUT VELOURA -->
+<section id="about" class="discover-section">
+    <div class="discover-text">
+        <span class="section-label">WHO WE ARE</span>
+        <h2>About Veloura</h2>
+        <p>Veloura was founded with a simple belief, that quality fashion should be accessible without compromise. We design bags, shoes and accessories that blend timeless silhouettes with modern craftsmanship, so every piece feels both classic and current.</p>
+        <p>From the moment a design leaves our studio to the day it reaches your hands, every detail is considered, the stitching, the texture, the way a strap sits on your shoulder. That is the Veloura standard.</p>
+    </div>
+    <div class="discover-image">
+        <img src="images/about.webp" alt="About Veloura" />
+    </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section id="mission" class="discover-section discover-section-alt">
+    <div class="discover-image">
+        <img src="images/logoveloura.jpg" alt="Veloura Mission and Vision" />
+    </div>
+    <div class="discover-text">
+        <span class="section-label">WHERE WE ARE HEADED</span>
+        <h2>Mission &amp; Vision</h2>
+        <p><strong>Our Mission:</strong> To deliver thoughtfully designed, affordable luxury that empowers every woman to express her individuality with confidence.</p>
+        <p><strong>Our Vision:</strong> To become a brand synonymous with timeless elegance and conscious craftsmanship, recognised not just for what we make, but for how responsibly we make it.</p>
+    </div>
+</section>
+
+<!-- OUR STORY -->
+<section id="story" class="discover-section">
+    <div class="discover-text">
+        <span class="section-label">HOW IT STARTED</span>
+        <h2>Our Story</h2>
+        <p>Veloura began as a small idea between friends who shared a love for elegant, well-made accessories. What started as a handful of handcrafted handbags has grown into a full collection of bags, shoes and accessories, loved by customers who value both style and substance.</p>
+        <p>Every collection we release is a chapter in that same story, rooted in craftsmanship, driven by creativity, and shaped by the women who wear it.</p>
+    </div>
+    <div class="discover-image">
+        <img src="images/ourstory.jpg" alt="Veloura Our Story" />
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover Us</a>
+        <a href="product.html">Product</a>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="footer-col">
+        <h4>CUSTOMER SERVICE</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+        <h4>ABOUT</h4>
+        <a href="discover.html#story">Our Story</a>
+        <a href="group.html">Our Team</a>
+    </div>
+    <div class="footer-col">
+        <h4>FOLLOW US</h4>
+        <a href="https://www.instagram.com/veloura_0fficixal?igsh=MXNzbzZ3d2x5OW8zOQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@veloura_0fficixal?_r=1&amp;_t=ZS-97FjYYXjdno" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://youtube.com/@veloureofficial-s3d?si=jYcmh6d1OnVxv0ld" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+    <div class="footer-col">
+        <h4>OPERATION HOURS</h4>
+        <p>Monday &#8211; Friday: 9:00 AM &#8211; 12:30 AM</p>
+        <p>Saturday &#8211; Sunday: 10:00 AM &#8211; 1:00 AM</p>
+        <p>Public Holidays: 11:00 AM &#8211; 8:00 PM</p>
+        <p id="storeStatus" class="store-status">Checking status...</p>
+    </div>
+</footer>
+
+<!-- CLOSED MODAL -->
+<div id="closedModal" class="modal-overlay">
+    <div class="modal-box">
+        <h3>We're Currently Closed</h3>
+        <p>Thank you for visiting Veloura! Our store is closed at the moment.</p>
+        <p class="modal-hours">We'll be back during our operating hours:</p>
+        <p>Mon&#8211;Fri: 9AM&#8211;12:30AM &#160;|&#160; Sat&#8211;Sun: 10AM&#8211;1:00AM</p>
+        <button type="button" id="closeModalBtn" class="btn-modal-close">Continue Browsing</button>
+    </div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+
+/* ── CART COUNT ── */
+function getCart() {
+    try { return JSON.parse(localStorage.getItem('veloura_cart')) || []; } catch(e) { return []; }
+}
+function updateCartCount() {
+    var cart = getCart();
+    var total = cart.reduce(function(sum, item) { return sum + item.qty; }, 0);
+    var countEl = document.getElementById('navCartCount');
+    if (countEl) countEl.textContent = total;
+}
+updateCartCount();
+
+/* ── STORE STATUS & MODAL ── */
+function updateStoreStatus() {
+    var now = new Date();
+    var day = now.getDay();
+    var hours = now.getHours();
+    var minutes = now.getMinutes();
+    var currentTime = hours + (minutes / 60);
+
+    // Adjust for past-midnight hours (0:00 - 1:30 AM treated as 24.0 - 25.5)
+    if (hours < 2) { currentTime = currentTime + 24; }
+
+    var openTime, closeTime;
+    if (day === 0 || day === 6) {
+        // Saturday & Sunday: 10AM - 1:00AM (25.0)
+        openTime = 10; closeTime = 25;
+    } else {
+        // Monday - Friday: 9AM - 12:30AM (24.5)
+        openTime = 9; closeTime = 24.5;
+    }
+
+    var statusEl = document.getElementById('storeStatus');
+    var isOpen = currentTime >= openTime && currentTime < closeTime;
+    if (statusEl) {
+        if (isOpen) { statusEl.textContent = 'OPEN NOW'; statusEl.className = 'store-status open'; }
+        else { statusEl.textContent = 'CLOSED NOW'; statusEl.className = 'store-status closed'; }
+    }
+    return isOpen;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    var isOpen = updateStoreStatus();
+    var modal = document.getElementById('closedModal');
+    var closeBtn = document.getElementById('closeModalBtn');
+    if (!isOpen && modal) { modal.className = modal.className + ' show'; }
+    if (closeBtn && modal) {
+        closeBtn.addEventListener('click', function() {
+            modal.className = modal.className.replace(' show', '');
+        });
+    }
+    setInterval(updateStoreStatus, 60000);
+});
+
+//]]>
+</script>
+
+</body>
+</html>

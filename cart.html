@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Veloura - My Cart</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <style>
+        /* ── NAVBAR LOGO (sama macam index.html) ── */
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .nav-logo-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #c6a96c;
+            flex-shrink: 0;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .nav-logo-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #f5f0ea;
+        }
+
+        /* ── CART STYLES ── */
+        .cart-section {
+            max-width: 1100px;
+            margin: 48px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 40px;
+        }
+        .cart-title {
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: var(--gold, #b8924a);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .cart-heading {
+            font-size: 28px;
+            letter-spacing: 2px;
+            color: var(--roast, #280b0f);
+            margin-bottom: 32px;
+        }
+        .cart-empty {
+            text-align: center;
+            padding: 80px 0;
+            color: var(--boho, #6d3a3c);
+            display: none;
+        }
+        .cart-empty h3 { font-size: 18px; letter-spacing: 2px; margin-bottom: 12px; }
+        .cart-empty p { font-size: 14px; margin-bottom: 28px; }
+        .cart-empty a {
+            display: inline-block;
+            padding: 14px 36px;
+            background: var(--roast, #280b0f);
+            color: #f5f0ea;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        .cart-items { display: flex; flex-direction: column; gap: 0; }
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 20px;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(109,58,60,0.15);
+        }
+        .cart-item img {
+            width: 100px; height: 100px;
+            object-fit: cover;
+            background: #ede8e0;
+        }
+        .cart-item-info { display: flex; flex-direction: column; gap: 6px; }
+        .cart-item-name { font-size: 14px; letter-spacing: 1px; color: var(--roast, #280b0f); }
+        .cart-item-meta { font-size: 12px; color: var(--boho, #6d3a3c); letter-spacing: 0.5px; }
+        .cart-item-price { font-size: 15px; color: var(--rubine, #8B3A3A); font-weight: 700; }
+        .cart-item-actions { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+        .qty-btn {
+            width: 28px; height: 28px; border: 1px solid var(--boho, #6d3a3c);
+            background: transparent; cursor: pointer; font-size: 14px;
+            color: var(--roast, #280b0f); display: flex; align-items: center; justify-content: center;
+        }
+        .qty-btn:hover { background: var(--roast, #280b0f); color: #f5f0ea; }
+        .qty-val { font-size: 14px; min-width: 24px; text-align: center; color: var(--roast, #280b0f); }
+        .remove-btn {
+            background: none; border: none; cursor: pointer;
+            font-size: 11px; letter-spacing: 1px; color: var(--boho, #6d3a3c);
+            text-decoration: underline; padding: 0; margin-left: 8px;
+        }
+        .remove-btn:hover { color: var(--rubine, #8B3A3A); }
+        .cart-item-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+        .cart-item-subtotal { font-size: 15px; color: var(--roast, #280b0f); font-weight: 600; }
+
+        .order-summary {
+            background: #f5f0ea;
+            padding: 32px 28px;
+            height: fit-content;
+            position: sticky;
+            top: 80px;
+        }
+        .summary-title {
+            font-size: 11px; letter-spacing: 3px;
+            color: var(--gold, #b8924a); text-transform: uppercase; margin-bottom: 20px;
+        }
+        .summary-row {
+            display: flex; justify-content: space-between;
+            font-size: 13px; color: var(--tamarind, #3d1a1c);
+            margin-bottom: 12px;
+        }
+        .summary-row.total {
+            font-size: 16px; font-weight: 700;
+            color: var(--roast, #280b0f);
+            border-top: 1px solid rgba(109,58,60,0.2);
+            padding-top: 16px; margin-top: 8px;
+        }
+        .summary-shipping-note {
+            font-size: 12px; color: var(--boho, #6d3a3c);
+            margin: 12px 0 24px; line-height: 1.6;
+        }
+        .btn-checkout {
+            display: block; width: 100%; padding: 16px;
+            background: var(--roast, #280b0f); color: #f5f0ea;
+            border: none; font-size: 12px; letter-spacing: 3px;
+            cursor: pointer; text-align: center; text-decoration: none;
+            transition: background 0.3s;
+        }
+        .btn-checkout:hover { background: #6d3a3c; }
+        .btn-continue {
+            display: block; width: 100%; padding: 14px;
+            background: transparent; color: var(--roast, #280b0f);
+            border: 1px solid rgba(109,58,60,0.4); font-size: 12px;
+            letter-spacing: 2px; cursor: pointer; text-align: center;
+            text-decoration: none; margin-top: 10px; transition: all 0.2s;
+        }
+        .btn-continue:hover { border-color: var(--gold, #b8924a); color: var(--gold, #b8924a); }
+
+        @media (max-width: 768px) {
+            .cart-section { grid-template-columns: 1fr; }
+            .order-summary { position: static; }
+            .cart-item { grid-template-columns: 80px 1fr; }
+            .cart-item-right { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR — ikut standard index.html -->
+<nav class="navbar">
+    <div class="nav-logo">
+        <div class="nav-logo-circle">
+            <img src="images/logoveloura.jpg" alt="Veloura Logo" />
+        </div>
+        <span class="nav-logo-text">VELOURA</span>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="dropdown">
+            <a href="discover.html" class="dropdown-toggle">Discover Us &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="discover.html#about">About Veloura</a>
+                    <a href="discover.html#mission">Mission &amp; Vision</a>
+                    <a href="discover.html#story">Our Story</a>
+                    <a href="group.html">Our Team</a>
+                </div>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="product.html" class="dropdown-toggle">Product &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="bag.html" class="dropdown-heading">Bags</a>
+                    <a href="shoulder-bag.html">Shoulder Bag</a>
+                    <a href="handheld.html">Handheld</a>
+                </div>
+                <div class="dropdown-group">
+                    <a href="shoes.html" class="dropdown-heading">Shoes</a>
+                    <a href="sneakers.html">Sneakers</a>
+                    <a href="heels.html">Heels</a>
+                </div>
+            </div>
+        </div>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="cart.html" class="cart-icon">&#128722; <span class="cart-count" id="navCartCount">0</span></a>
+    </div>
+</nav>
+
+<div class="cart-section">
+    <div class="cart-left">
+        <p class="cart-title">YOUR SELECTION</p>
+        <h1 class="cart-heading">MY CART</h1>
+
+        <div class="cart-empty" id="cartEmpty">
+            <h3>YOUR CART IS EMPTY</h3>
+            <p>Looks like you haven't added anything yet.</p>
+            <a href="product.html">SHOP NOW</a>
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+    </div>
+
+    <div class="order-summary" id="orderSummary">
+        <p class="summary-title">Order Summary</p>
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summarySubtotal">RM0.00</span>
+        </div>
+        <div class="summary-row">
+            <span>Shipping</span>
+            <span id="summaryShipping">RM8.00</span>
+        </div>
+        <div class="summary-row total">
+            <span>Total</span>
+            <span id="summaryTotal">RM0.00</span>
+        </div>
+        <p class="summary-shipping-note">&#128666; Free shipping on orders above RM200</p>
+        <a href="checkout.html" class="btn-checkout" id="btnCheckout">PROCEED TO CHECKOUT</a>
+        <a href="product.html" class="btn-continue">CONTINUE SHOPPING</a>
+    </div>
+</div>
+
+<!-- FOOTER — exact sama macam index.html -->
+<footer class="site-footer">
+    <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover Us</a>
+        <a href="product.html">Product</a>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="footer-col">
+        <h4>CUSTOMER SERVICE</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+        <h4>ABOUT</h4>
+        <a href="discover.html#story">Our Story</a>
+        <a href="group.html">Our Team</a>
+    </div>
+    <div class="footer-col">
+        <h4>FOLLOW US</h4>
+        <a href="https://www.instagram.com/veloura_0fficixal?igsh=MXNzbzZ3d2x5OW8zOQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@veloura_0fficixal?_r=1&amp;_t=ZS-97FjYYXjdno" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://youtube.com/@veloureofficial-s3d?si=jYcmh6d1OnVxv0ld" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+    <div class="footer-col">
+        <h4>OPERATION HOURS</h4>
+        <p>Monday &#8211; Friday: 9:00 AM &#8211; 12:30 AM</p>
+        <p>Saturday &#8211; Sunday: 10:00 AM &#8211; 1:00 AM</p>
+        <p>Public Holidays: 11:00 AM &#8211; 8:00 PM</p>
+        <p id="storeStatus" class="store-status">Checking status...</p>
+    </div>
+</footer>
+
+<script>
+    function getCart() {
+        try { return JSON.parse(localStorage.getItem('veloura_cart')) || []; } catch(e) { return []; }
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem('veloura_cart', JSON.stringify(cart));
+    }
+
+    function updateCartCount() {
+        var cart = getCart();
+        var total = cart.reduce(function(sum, item) { return sum + item.qty; }, 0);
+        var countEl = document.getElementById('navCartCount');
+        if (countEl) countEl.textContent = total;
+    }
+
+    function renderCart() {
+        var cart = getCart();
+        var cartItemsEl = document.getElementById('cartItems');
+        var cartEmptyEl = document.getElementById('cartEmpty');
+        var orderSummaryEl = document.getElementById('orderSummary');
+
+        cartItemsEl.innerHTML = '';
+
+        if (cart.length === 0) {
+            cartEmptyEl.style.display = 'block';
+            orderSummaryEl.style.display = 'none';
+            return;
+        }
+
+        cartEmptyEl.style.display = 'none';
+        orderSummaryEl.style.display = 'block';
+
+        var subtotal = 0;
+
+        cart.forEach(function(item, index) {
+            var itemTotal = item.price * item.qty;
+            subtotal += itemTotal;
+
+            var div = document.createElement('div');
+            div.className = 'cart-item';
+            div.innerHTML = `
+                <img src="${item.image}" alt="${item.name}" onerror="this.src=''">
+                <div class="cart-item-info">
+                    <div class="cart-item-name">${item.name}</div>
+                    <div class="cart-item-meta">${item.colour}</div>
+                    <div class="cart-item-price">RM${item.price.toFixed(2)}</div>
+                    <div class="cart-item-actions">
+                        <button class="qty-btn" onclick="changeQty(${index}, -1)">−</button>
+                        <span class="qty-val">${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                        <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                    </div>
+                </div>
+                <div class="cart-item-right">
+                    <div class="cart-item-subtotal">RM${itemTotal.toFixed(2)}</div>
+                </div>
+            `;
+            cartItemsEl.appendChild(div);
+        });
+
+        var shipping = subtotal >= 200 ? 0 : 8;
+        var total = subtotal + shipping;
+
+        document.getElementById('summarySubtotal').textContent = 'RM' + subtotal.toFixed(2);
+        document.getElementById('summaryShipping').textContent = shipping === 0 ? 'FREE' : 'RM' + shipping.toFixed(2);
+        document.getElementById('summaryTotal').textContent = 'RM' + total.toFixed(2);
+
+        updateCartCount();
+    }
+
+    function changeQty(index, change) {
+        var cart = getCart();
+        cart[index].qty += change;
+        if (cart[index].qty <= 0) cart.splice(index, 1);
+        saveCart(cart);
+        renderCart();
+    }
+
+    function removeItem(index) {
+        var cart = getCart();
+        cart.splice(index, 1);
+        saveCart(cart);
+        renderCart();
+    }
+
+    /* ── STORE STATUS (sama macam index.html) ── */
+    function updateStoreStatus() {
+        var now = new Date();
+        var day = now.getDay();
+        var hours = now.getHours();
+        var minutes = now.getMinutes();
+        var currentTime = hours + (minutes / 60);
+
+        if (hours < 2) { currentTime = currentTime + 24; }
+
+        var openTime, closeTime;
+        if (day === 0 || day === 6) {
+            openTime = 10; closeTime = 25;
+        } else {
+            openTime = 9; closeTime = 24.5;
+        }
+
+        var statusEl = document.getElementById('storeStatus');
+        var isOpen = currentTime >= openTime && currentTime < closeTime;
+        if (statusEl) {
+            if (isOpen) { statusEl.textContent = 'OPEN NOW'; statusEl.className = 'store-status open'; }
+            else { statusEl.textContent = 'CLOSED NOW'; statusEl.className = 'store-status closed'; }
+        }
+    }
+
+    renderCart();
+    updateStoreStatus();
+    setInterval(updateStoreStatus, 60000);
+</script>
+</body>
+</html>

@@ -1,0 +1,846 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Veloura - Product Detail</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <style>
+        /* ── Product Detail Page ── */
+        .pd-breadcrumb {
+            padding: 14px 40px;
+            background: var(--camel);
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: var(--boho);
+        }
+        .pd-breadcrumb a {
+            color: var(--boho);
+            text-decoration: none;
+        }
+        .pd-breadcrumb a:hover { color: var(--gold); }
+        .pd-breadcrumb span { margin: 0 8px; color: var(--gold); }
+
+        .pd-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 80vh;
+            background: var(--camel);
+        }
+
+        /* ── Left: Image Gallery ── */
+        .pd-gallery {
+            position: sticky;
+            top: 64px;
+            height: calc(100vh - 64px);
+            display: flex;
+            flex-direction: column;
+            background: #f5f0ea;
+        }
+
+        .pd-main-image {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pd-main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .pd-main-image:hover img {
+            transform: scale(1.04);
+        }
+
+        .pd-gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(40, 11, 15, 0.6);
+            border: none;
+            color: var(--camel);
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            z-index: 5;
+        }
+        .pd-gallery-nav:hover { background: var(--gold); color: var(--roast); }
+        .pd-gallery-nav.prev { left: 14px; }
+        .pd-gallery-nav.next { right: 14px; }
+
+        .pd-thumbnails {
+            display: flex;
+            gap: 8px;
+            padding: 12px 16px;
+            background: #ede8e0;
+            overflow-x: auto;
+        }
+
+        .pd-thumb {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            flex-shrink: 0;
+            transition: border-color 0.2s;
+            opacity: 0.7;
+        }
+        .pd-thumb.active,
+        .pd-thumb:hover {
+            border-color: var(--gold);
+            opacity: 1;
+        }
+
+        /* ── Right: Product Info ── */
+        .pd-info {
+            padding: 48px 52px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            overflow-y: auto;
+            background: var(--camel);
+        }
+
+        .pd-category-label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .pd-title {
+            font-size: 26px;
+            letter-spacing: 2px;
+            color: var(--roast);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .pd-price {
+            font-size: 22px;
+            color: var(--rubine);
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .pd-atome {
+            font-size: 13px;
+            color: var(--boho);
+            margin-bottom: 28px;
+        }
+
+        .pd-atome strong {
+            color: var(--roast);
+        }
+
+        .pd-divider {
+            width: 100%;
+            height: 1px;
+            background: rgba(109, 58, 60, 0.2);
+            margin: 20px 0;
+        }
+
+        /* Colour */
+        .pd-option-label {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            color: var(--roast);
+            margin-bottom: 12px;
+        }
+
+        .pd-option-label span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .pd-colours {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .pd-colour-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .pd-colour-btn:hover,
+        .pd-colour-btn.active {
+            border-color: var(--gold);
+            transform: scale(1.15);
+        }
+
+        .pd-colour-btn::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .pd-colour-btn.active::after {
+            border-color: var(--gold);
+        }
+
+        /* Size */
+        .pd-sizes {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .pd-size-btn {
+            padding: 10px 18px;
+            border: 1px solid var(--boho);
+            background: transparent;
+            color: var(--roast);
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .pd-size-btn:hover {
+            border-color: var(--gold);
+            background: rgba(184, 146, 74, 0.1);
+        }
+
+        .pd-size-btn.active {
+            background: var(--roast);
+            color: var(--camel);
+            border-color: var(--roast);
+        }
+
+        .pd-size-btn.unavailable {
+            opacity: 0.35;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        /* CTA */
+        .pd-cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .pd-btn-cart {
+            width: 100%;
+            padding: 16px;
+            background: var(--roast);
+            color: var(--camel);
+            border: none;
+            font-size: 13px;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-family: inherit;
+        }
+
+        .pd-btn-cart:hover {
+            background: var(--tamarind);
+        }
+
+        .pd-btn-wishlist {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            color: var(--roast);
+            border: 1px solid var(--boho);
+            font-size: 13px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .pd-btn-wishlist:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* Tabs */
+        .pd-tabs {
+            border-bottom: 1px solid rgba(109, 58, 60, 0.2);
+            display: flex;
+            gap: 0;
+            margin-bottom: 24px;
+        }
+
+        .pd-tab-btn {
+            padding: 10px 0;
+            margin-right: 28px;
+            background: none;
+            border: none;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            color: var(--boho);
+            cursor: pointer;
+            position: relative;
+            font-family: inherit;
+            transition: color 0.2s;
+        }
+
+        .pd-tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.2s ease;
+        }
+
+        .pd-tab-btn.active,
+        .pd-tab-btn:hover {
+            color: var(--roast);
+        }
+
+        .pd-tab-btn.active::after {
+            width: 100%;
+        }
+
+        .pd-tab-content {
+            display: none;
+        }
+
+        .pd-tab-content.active {
+            display: block;
+        }
+
+        .pd-tab-content p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--tamarind);
+            margin-bottom: 14px;
+        }
+
+        .pd-tab-content ul {
+            padding-left: 18px;
+            list-style: disc;
+        }
+
+        .pd-tab-content ul li {
+            font-size: 13px;
+            color: var(--tamarind);
+            margin-bottom: 6px;
+            line-height: 1.6;
+        }
+
+        .pd-size-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .pd-size-table th {
+            background: var(--boho);
+            color: var(--camel);
+            padding: 8px 12px;
+            text-align: left;
+            letter-spacing: 1px;
+        }
+
+        .pd-size-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(109,58,60,0.15);
+            color: var(--tamarind);
+        }
+
+        .pd-size-table tr:nth-child(even) td {
+            background: rgba(184,146,74,0.08);
+        }
+
+        /* Badge */
+        .pd-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--rubine);
+            color: var(--camel);
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        /* Shipping note */
+        .pd-shipping-note {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--boho);
+            margin-top: -12px;
+            margin-bottom: 24px;
+        }
+
+        /* ── Related Products ── */
+        .pd-related {
+            padding: 70px 52px;
+            background: var(--tamarind);
+        }
+
+        .pd-related-header {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .pd-related-header .section-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--gold);
+        }
+
+        .pd-related-header h2 {
+            font-size: 22px;
+            letter-spacing: 1px;
+            color: var(--camel);
+        }
+
+        .pd-related-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .pd-related-card {
+            text-decoration: none;
+            display: block;
+        }
+
+        .pd-related-card-img {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pd-related-card-img img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            filter: sepia(0.1);
+            transition: transform 0.4s ease;
+        }
+
+        .pd-related-card:hover .pd-related-card-img img {
+            transform: scale(1.05);
+        }
+
+        .pd-related-card-img::after {
+            content: 'VIEW';
+            position: absolute;
+            inset: 0;
+            background: rgba(40, 11, 15, 0.45);
+            color: var(--camel);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 3px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .pd-related-card:hover .pd-related-card-img::after {
+            opacity: 1;
+        }
+
+        .pd-related-card-info {
+            padding: 14px 0 4px;
+        }
+
+        .pd-related-card-info p {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .pd-related-card-info h4 {
+            font-size: 14px;
+            color: var(--camel);
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .pd-related-card-info span {
+            font-size: 13px;
+            color: rgba(198,179,154,0.7);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 900px) {
+            .pd-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .pd-gallery {
+                position: relative;
+                top: 0;
+                height: 60vw;
+                min-height: 320px;
+            }
+
+            .pd-info {
+                padding: 32px 24px;
+            }
+
+            .pd-related {
+                padding: 50px 24px;
+            }
+
+            .pd-related-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .pd-related-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .pd-related-card-img img {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar (same as other pages) -->
+<nav class="navbar">
+    <div class="nav-logo">VELOURA</div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="dropdown">
+            <a href="#" class="dropdown-toggle">Discover Us &#9662;</a>
+            <div class="dropdown-menu">
+                <a href="discover.html#about">About Veloura</a>
+                <a href="discover.html#mission">Mission &amp; Vision</a>
+                <a href="discover.html#story">Our Story</a>
+                <a href="group.html">Our Team</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="product.html" class="dropdown-toggle">Product &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="bag.html" class="dropdown-heading">Bags</a>
+                    <a href="bag.html">Shoulder Bag</a>
+                    <a href="bag.html">Handheld</a>
+                </div>
+                <div class="dropdown-group">
+                    <a href="shoes.html" class="dropdown-heading">Shoes</a>
+                    <a href="shoes.html">Sneakers</a>
+                    <a href="shoes.html">Heels</a>
+                </div>
+            </div>
+        </div>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="#">Feedback</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+</nav>
+
+
+
+<!-- Main Product Layout -->
+<div class="pd-layout">
+
+    <!-- LEFT: Gallery -->
+    <div class="pd-gallery">
+        <div class="pd-main-image" id="mainImageWrap">
+            <img id="mainImg" src="images/product-luna-khaki.jpg" alt="Luna Slingback Pumps - Khaki" />
+            <button class="pd-gallery-nav prev" onclick="changeSlide(-1)">&#8249;</button>
+            <button class="pd-gallery-nav next" onclick="changeSlide(1)">&#8250;</button>
+        </div>
+        <div class="pd-thumbnails">
+            <img class="pd-thumb active" src="images/product-luna-khaki.jpg" alt="Front view" onclick="setThumb(this, 'images/product-luna-khaki.jpg')" />
+            <img class="pd-thumb" src="images/product-luna-khaki-2.jpg" alt="Side view" onclick="setThumb(this, 'images/product-luna-khaki-2.jpg')" />
+            <img class="pd-thumb" src="images/product-luna-khaki-3.jpg" alt="Back view" onclick="setThumb(this, 'images/product-luna-khaki-3.jpg')" />
+            <img class="pd-thumb" src="images/product-luna-khaki-4.jpg" alt="Detail view" onclick="setThumb(this, 'images/product-luna-khaki-4.jpg')" />
+        </div>
+    </div>
+
+    <!-- RIGHT: Product Info -->
+    <div class="pd-info">
+
+        <div class="pd-category-label">HEELS / VELOURA</div>
+        <span class="pd-badge">NEW ARRIVAL</span>
+        <h1 class="pd-title">LUNA SLINGBACK PUMPS</h1>
+        <div class="pd-price">RM169.00</div>
+        <div class="pd-atome">or 3 payments of <strong>RM56.33</strong> with Atome &#9651;</div>
+
+        <div class="pd-divider"></div>
+
+        <!-- Colour -->
+        <div class="pd-option-label">Colour &nbsp;<span id="colourName">Khaki</span></div>
+        <div class="pd-colours">
+            <button class="pd-colour-btn" style="background:#1a1a1a;" title="Black" onclick="selectColour(this,'Black','images/product-luna-black.jpg')"></button>
+            <button class="pd-colour-btn" style="background:#5C3317;" title="Chestnut" onclick="selectColour(this,'Chestnut','images/product-luna-chestnut.jpg')"></button>
+            <button class="pd-colour-btn active" style="background:#C6B39A;" title="Khaki" onclick="selectColour(this,'Khaki','images/product-luna-khaki.jpg')"></button>
+            <button class="pd-colour-btn" style="background:#E8D5C0;" title="Cream" onclick="selectColour(this,'Cream','images/product-luna-cream.jpg')"></button>
+        </div>
+
+        <!-- Size -->
+        <div class="pd-option-label" style="margin-top:4px;">Size</div>
+        <div class="pd-sizes">
+            <button class="pd-size-btn" onclick="selectSize(this)">EU 36</button>
+            <button class="pd-size-btn active" onclick="selectSize(this)">EU 37</button>
+            <button class="pd-size-btn" onclick="selectSize(this)">EU 38</button>
+            <button class="pd-size-btn" onclick="selectSize(this)">EU 39</button>
+            <button class="pd-size-btn unavailable" onclick="return false;">EU 40</button>
+        </div>
+
+        <!-- CTA -->
+        <div class="pd-cta-group">
+            <button class="pd-btn-cart" onclick="addToCart()">ADD TO CART</button>
+            <button class="pd-btn-wishlist">&#9825; &nbsp;ADD TO WISHLIST</button>
+        </div>
+
+        <div class="pd-shipping-note">
+            &#128666; &nbsp;Free shipping on orders above RM200
+        </div>
+
+        <div class="pd-divider"></div>
+
+        <!-- Tabs -->
+        <div class="pd-tabs">
+            <button class="pd-tab-btn active" onclick="switchTab(this,'tab-details')">Details</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'tab-care')">Info &amp; Care</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'tab-size')">Size Guide</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'tab-shipping')">Shipping &amp; Pickup</button>
+            <button class="pd-tab-btn" onclick="switchTab(this,'tab-returns')">Returns</button>
+        </div>
+
+        <div id="tab-details" class="pd-tab-content active">
+            <p>Elevate your everyday style with these sleek slingback heels, designed to bring a polished finish to both workwear and evening looks. Featuring a clean pointed toe silhouette, this pair offers a refined balance of elegance and comfort.</p>
+            <p>The minimalist design is complemented by a delicate slingback strap with an adjustable buckle for a secure and flattering fit. Crafted from smooth vegan leather, these heels are thoughtfully made for all-day wear.</p>
+            <ul>
+                <li>Vegan leather upper</li>
+                <li>Padded insole for all-day comfort</li>
+                <li>Block heel height: 5.5 cm</li>
+                <li>Adjustable slingback strap</li>
+                <li>Pointed toe silhouette</li>
+                <li>Available in EU 36 – EU 40</li>
+            </ul>
+        </div>
+
+        <div id="tab-care" class="pd-tab-content">
+            <p>To maintain the beauty of your Veloura piece, follow these care guidelines:</p>
+            <ul>
+                <li>Wipe clean with a soft, dry cloth after each wear</li>
+                <li>Avoid prolonged exposure to moisture or direct sunlight</li>
+                <li>Store in the dust bag provided when not in use</li>
+                <li>Use a vegan leather conditioner to keep the material supple</li>
+                <li>Do not machine wash or submerge in water</li>
+            </ul>
+        </div>
+
+        <div id="tab-size" class="pd-tab-content">
+            <p>Unsure of your size? Use our guide below. We recommend measuring your foot length and comparing to the chart.</p>
+            <table class="pd-size-table">
+                <tr><th>EU</th><th>UK</th><th>US</th><th>Foot Length (cm)</th></tr>
+                <tr><td>EU 36</td><td>UK 3</td><td>US 6</td><td>23.0 cm</td></tr>
+                <tr><td>EU 37</td><td>UK 4</td><td>US 6.5</td><td>23.5 cm</td></tr>
+                <tr><td>EU 38</td><td>UK 5</td><td>US 7.5</td><td>24.5 cm</td></tr>
+                <tr><td>EU 39</td><td>UK 6</td><td>US 8</td><td>25.0 cm</td></tr>
+                <tr><td>EU 40</td><td>UK 7</td><td>US 9</td><td>25.5 cm</td></tr>
+            </table>
+        </div>
+
+        <div id="tab-shipping" class="pd-tab-content">
+            <p>Standard delivery within Peninsular Malaysia takes 3 – 5 working days. East Malaysia may take 5 – 8 working days.</p>
+            <ul>
+                <li>Free shipping on orders above RM200</li>
+                <li>Standard shipping: RM8 (Peninsular) / RM15 (East Malaysia)</li>
+                <li>Same-day pickup available at our flagship store (Kuala Lumpur)</li>
+                <li>Orders placed before 12 PM are dispatched the same business day</li>
+            </ul>
+        </div>
+
+        <div id="tab-returns" class="pd-tab-content">
+            <p>We accept returns within 14 days of delivery, provided the item is unworn, in original condition, and in its original packaging.</p>
+            <ul>
+                <li>Items marked as Final Sale are non-returnable</li>
+                <li>To initiate a return, contact us at returns@veloura.my</li>
+                <li>Refunds are processed within 7 – 10 business days</li>
+                <li>Exchange for a different size is available subject to stock</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+<!-- Related Products -->
+<section class="pd-related">
+    <div class="pd-related-header">
+        <span class="section-label">YOU MAY ALSO LIKE</span>
+        <h2>Complete Your Look</h2>
+    </div>
+    <div class="pd-related-grid">
+        <a href="product-detail.html" class="pd-related-card">
+            <div class="pd-related-card-img">
+                <img src="images/related-1.jpg" alt="Aria Mule Heels" />
+            </div>
+            <div class="pd-related-card-info">
+                <p>HEELS</p>
+                <h4>Aria Mule Heels</h4>
+                <span>RM149.00</span>
+            </div>
+        </a>
+        <a href="product-detail.html" class="pd-related-card">
+            <div class="pd-related-card-img">
+                <img src="images/related-2.jpg" alt="Nova Strap Sandal" />
+            </div>
+            <div class="pd-related-card-info">
+                <p>SANDALS</p>
+                <h4>Nova Strap Sandal</h4>
+                <span>RM139.00</span>
+            </div>
+        </a>
+        <a href="product-detail.html" class="pd-related-card">
+            <div class="pd-related-card-img">
+                <img src="images/related-3.jpg" alt="Cleo Shoulder Bag" />
+            </div>
+            <div class="pd-related-card-info">
+                <p>BAGS</p>
+                <h4>Cleo Shoulder Bag</h4>
+                <span>RM229.00</span>
+            </div>
+        </a>
+        <a href="product-detail.html" class="pd-related-card">
+            <div class="pd-related-card-img">
+                <img src="images/related-4.jpg" alt="Lena Block Heel" />
+            </div>
+            <div class="pd-related-card-info">
+                <p>HEELS</p>
+                <h4>Lena Block Heel</h4>
+                <span>RM179.00</span>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover Us</a>
+        <a href="product.html">Product</a>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="footer-col">
+        <h4>CUSTOMER SERVICE</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+        <h4>ABOUT</h4>
+        <a href="discover.html#story">Our Story</a>
+        <a href="group.html">Our Team</a>
+    </div>
+    <div class="footer-col">
+        <h4>FOLLOW US</h4>
+        <a href="https://www.instagram.com/veloura_0fficixal?igsh=MXNzbzZ3d2x5OW8zOQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@veloura_0fficixal?_r=1&amp;_t=ZS-97FjYYXjdno" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://youtube.com/@veloureofficial-s3d?si=jYcmh6d1OnVxv0ld" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+    <div class="footer-col">
+        <h4>OPERATION HOURS</h4>
+        <p>Monday &#8211; Friday: 9:00 AM &#8211; 12:30 AM</p>
+        <p>Saturday &#8211; Sunday: 10:00 AM &#8211; 1:00 AM</p>
+        <p>Public Holidays: 11:00 AM &#8211; 8:00 PM</p>
+        <p id="storeStatus" class="store-status">Checking status...</p>
+    </div>
+</footer>
+
+<script>
+    // ── Thumbnail click ──
+    function setThumb(el, src) {
+        document.querySelectorAll('.pd-thumb').forEach(t => t.classList.remove('active'));
+        el.classList.add('active');
+        document.getElementById('mainImg').src = src;
+    }
+
+    // ── Slide nav (cycles thumbnails) ──
+    var thumbs = [];
+    var thumbIdx = 0;
+
+    window.onload = function() {
+        thumbs = Array.from(document.querySelectorAll('.pd-thumb'));
+    };
+
+    function changeSlide(dir) {
+        thumbIdx = (thumbIdx + dir + thumbs.length) % thumbs.length;
+        setThumb(thumbs[thumbIdx], thumbs[thumbIdx].src);
+    }
+
+    // ── Colour select ──
+    function selectColour(btn, name, imgSrc) {
+        document.querySelectorAll('.pd-colour-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('colourName').textContent = name;
+        document.getElementById('mainImg').src = imgSrc;
+    }
+
+    // ── Size select ──
+    function selectSize(btn) {
+        document.querySelectorAll('.pd-size-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    // ── Tab switch ──
+    function switchTab(btn, tabId) {
+        document.querySelectorAll('.pd-tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.pd-tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+    }
+
+    // ── Add to cart feedback ──
+    function addToCart() {
+        var btn = document.querySelector('.pd-btn-cart');
+        var original = btn.textContent;
+        btn.textContent = '&#10003; ADDED TO CART';
+        btn.style.background = '#3a6b3a';
+        setTimeout(function() {
+            btn.textContent = original;
+            btn.style.background = '';
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index,follow" />
+  <meta name="keywords" content="Veloura, sneakers" />
+  <meta name="description" content="Veloura - Sneakers Collection" />
+  <meta name="author" content="Group Project IML254" />
+  <title>Veloura - Sneakers</title>
+  <link rel="stylesheet" type="text/css" href="style.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-logo">VELOURA</div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="dropdown">
+            <a href="discover.html" class="dropdown-toggle">Discover Us &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="discover.html#about">About Veloura</a>
+                    <a href="discover.html#mission">Mission &amp; Vision</a>
+                    <a href="discover.html#story">Our Story</a>
+                    <a href="group.html">Our Team</a>
+                </div>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="product.html" class="dropdown-toggle">Product &#9662;</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="bag.html" class="dropdown-heading">Bags</a>
+                    <a href="shoulder.html">Shoulder Bag</a>
+                    <a href="handheld.html">Handheld</a>
+                </div>
+                <div class="dropdown-group">
+                    <a href="shoes.html" class="dropdown-heading">Shoes</a>
+                    <a href="sneakers.html">Sneakers</a>
+                    <a href="heels.html">Heels</a>
+                </div>
+            </div>
+        </div>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="cart.html" class="cart-icon">&#128722; <span class="cart-count" id="navCartCount">0</span></a>
+    </div>
+</nav>
+
+<!-- Page Banner -->
+<section class="page-banner">
+  <span class="section-label">VELOURA COLLECTION</span>
+  <h1>SNEAKERS</h1>
+  <p>Comfort meets street style &#8212; crafted for every step you take</p>
+</section>
+
+<!-- Product Nav -->
+<nav class="product-nav">
+  <a href="#jenis-a">Nova</a>
+  <a href="#jenis-b">Pulse</a>
+  <a href="#jenis-c">Horizon</a>
+</nav>
+
+<!-- ═══ PRODUCT 1: NOVA ═══ -->
+<div class="product-divider" id="jenis-a">
+  <span class="num">01</span>
+  <h2>NOVA</h2>
+</div>
+<div class="pd-layout">
+  <div class="pd-gallery">
+    <div class="pd-main-image">
+      <img id="jenisa-mainImg" src="images/nova1.jpg" alt="Nova Sneakers" />
+      <button class="pd-gallery-nav prev" onclick="changeSlide('jenisa',-1)">&#8249;</button>
+      <button class="pd-gallery-nav next" onclick="changeSlide('jenisa',1)">&#8250;</button>
+    </div>
+    <div class="pd-thumbnails">
+      <img class="pd-thumb active" src="images/nova1.jpg" alt="Nova - Grey" onclick="setThumb('jenisa',this,'images/nova1.jpg')" />
+      <img class="pd-thumb" src="images/nova2.jpg" alt="Nova - Blue" onclick="setThumb('jenisa',this,'images/nova2.jpg')" />
+    </div>
+  </div>
+  <div class="pd-info">
+    <div class="pd-category-label">SNEAKERS / VELOURA</div>
+    <span class="pd-badge">NEW ARRIVAL</span>
+    <h1 class="pd-title">VELOURA SNEAKERS &#8212; NOVA</h1>
+    <div class="pd-price">RM65.00</div>
+    <div class="pd-divider"></div>
+    <div class="pd-option-label">Colour &#160;<span id="jenisa-colourName">Grey</span></div>
+    <div class="pd-colours">
+      <button class="pd-colour-btn active" style="background:#D0D0D0;" title="Grey" onclick="selectColour('jenisa',this,'Grey','images/nova1.jpg')"></button>
+      <button class="pd-colour-btn" style="background:#5B9EC9;" title="Blue" onclick="selectColour('jenisa',this,'Blue','images/nova2.jpg')"></button>
+    </div>
+    <div class="pd-option-label" style="margin-top:4px;">Size (EU)</div>
+    <div class="pd-sizes">
+      <button class="pd-size-btn" onclick="selectSize(this)">36</button>
+      <button class="pd-size-btn" onclick="selectSize(this)">37</button>
+      <button class="pd-size-btn active" onclick="selectSize(this)">38</button>
+      <button class="pd-size-btn" onclick="selectSize(this)">39</button>
+      <button class="pd-size-btn" onclick="selectSize(this)">40</button>
+    </div>
+    <div class="pd-cta-group">
+      <button class="pd-btn-cart" onclick="addToCart(this)">ADD TO CART</button>
+      <button class="pd-btn-wishlist">&#9825; &#160;ADD TO WISHLIST</button>
+    </div>
+    <div class="pd-shipping-note">&#128666; &#160;Free shipping on orders above RM200</div>
+    <div class="pd-divider"></div>
+    <div class="pd-tabs">
+      <button class="pd-tab-btn active" onclick="switchTab(this,'jenisa-details')">Details</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'jenisa-care')">Info &amp; Care</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'jenisa-shipping')">Shipping</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'jenisa-returns')">Returns</button>
+    </div>
+    <div id="jenisa-details" class="pd-tab-content active">
+      <p>Nova is Veloura&#8217;s everyday sneaker &#8212; clean, minimal, and effortlessly versatile. Designed with a low-profile silhouette, it pairs equally well with casual fits and smart-casual looks.</p>
+      <p>Crafted from premium vegan leather with a cushioned insole, Nova keeps you comfortable from morning to night.</p>
+      <ul>
+        <li>Smooth vegan leather upper</li>
+        <li>Cushioned memory foam insole</li>
+        <li>Rubber outsole with grip pattern</li>
+        <li>Lace-up closure with flat woven laces</li>
+        <li>Available in Grey and Blue</li>
+      </ul>
+    </div>
+    <div id="jenisa-care" class="pd-tab-content">
+      <ul>
+        <li>Wipe clean with a soft damp cloth</li>
+        <li>Avoid soaking or machine washing</li>
+        <li>Air dry naturally away from direct sunlight</li>
+        <li>Use a vegan leather conditioner to maintain suppleness</li>
+        <li>Store in a cool, dry place when not in use</li>
+      </ul>
+    </div>
+    <div id="jenisa-shipping" class="pd-tab-content">
+      <p>Standard delivery within Peninsular Malaysia takes 3 &#8211; 5 working days. East Malaysia may take 5 &#8211; 8 working days.</p>
+      <ul>
+        <li>Free shipping on orders above RM200</li>
+        <li>Standard: RM8 (Peninsular) / RM15 (East Malaysia)</li>
+        <li>Orders placed before 12 PM dispatched same business day</li>
+      </ul>
+    </div>
+    <div id="jenisa-returns" class="pd-tab-content">
+      <p>We accept returns within 14 days of delivery, provided the item is unworn and in original packaging.</p>
+      <ul>
+        <li>Items marked Final Sale are non-returnable</li>
+        <li>Contact returns@veloura.my to initiate a return</li>
+        <li>Refunds processed within 7 &#8211; 10 business days</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="product-section-gap"></div>
+
+<!-- ═══ PRODUCT 2: PULSE ═══ -->
+<div class="product-divider" id="jenis-b">
+  <span class="num">02</span>
+  <h2>PULSE</h2>
+</div>
+<div class="pd-layout">
+  <div class="pd-gallery">
+    <div class="pd-main-image">
+      <img id="jenisb-mainImg" src="images/pulse1.jpg" alt="Pulse Sneakers" />
+      <button class="pd-gallery-nav prev" onclick="changeSlide('jenisb',-1)">&#8249;</button>
+      <button class="pd-gallery-nav next" onclick="changeSlide('jenisb',1)">&#8250;</button>
+    </div>
+    <div class="pd-thumbnails">
+      <img class="pd-thumb active" src="images/pulse1.jpg" alt="Pulse - Blue" onclick="setThumb('jenisb',this,'images/pulse1.jpg')" />
+      <img class="pd-thumb" src="images/pulse2.jpg" alt="Pulse - Pink" onclick="setThumb('jenisb',this,'images/pulse2.jpg')" />
+    </div>
+  </div>
+  <div class="pd-info">
+    <div class="pd-category-label">SNEAKERS / VELOURA</div>
+    <span class="pd-badge">BESTSELLER</span>
+    <h1 class="pd-title">VELOURA SNEAKERS &#8212; PULSE</h1>
+    <div class="pd-price">RM130.00</div>
+    <div class="pd-divider"></div>
+    <div class="pd-option-label">Colour &#160;<span id="jenisb-colourName">Blue</span></div>
+    <div class="pd-colours">
+      <button class="pd-colour-btn active" style="background:#5B9EC9;" title="Blue" onclick="selectColour('jenisb',this,'Blue','images/pulse1.jpg')"></button>
+      <button class="pd-colour-btn" style="background:#E4A0B0;" title="Pink" onclick="selectColour('jenisb',this,'Pink','images/pulse2.jpg')"></button>
+    </div>
+    <div class="pd-option-label" style="margin-top:4px;">Size (EU)</div>
+    <div class="pd-sizes">
+      <button class="pd-size-btn" onclick="selectSize(this)">36</button>
+      <button class="pd-size-btn" onclick="selectSize(this)">37</button>
+      <button class="pd-size-btn active" onclick="selectSize(this)">38</button>
+      <button class="pd-size-btn" onclick="selectSize(this)">39</button>
+      <button class="pd-size-btn unavailable" onclick="return false;">40</button>
+    </div>
+    <div class="pd-cta-group">
+      <button class="pd-btn-cart" onclick="addToCart(this)">ADD TO CART</button>
+      <button class="pd-btn-wishlist">&#9825; &#160;ADD TO WISHLIST</button>
+    </div>
+    <div class="pd-shipping-note">&#128666; &#160;Free shipping on orders above RM200</div>
+    <div class="pd-divider"></div>
+    <div class="pd-tabs">
+      <button class="pd-tab-btn active" onclick="switchTab(this,'jenisb-details')">Details</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'jenisb-care')">Info &amp; Care</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'jenisb-shipping')">Shipping</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'jenisb-returns')">Returns</button>
+    </div>
+    <div id="jenisb-details" class="pd-tab-content active">
+      <p>Pulse brings a bold edge to Veloura&#8217;s sneaker line. Its chunky sole and contrast stitching give it a street-ready attitude while the soft vegan leather keeps it refined.</p>
+      <p>A favourite among those who like their comfort with a statement &#8212; Pulse sells out fast for a reason.</p>
+      <ul>
+        <li>Textured vegan leather upper</li>
+        <li>Contrast stitching detail</li>
+        <li>Chunky rubber platform sole</li>
+        <li>Padded ankle collar for extra comfort</li>
+        <li>Available in Blue and Pink</li>
+      </ul>
+    </div>
+    <div id="jenisb-care" class="pd-tab-content">
+      <ul>
+        <li>Wipe clean with a soft damp cloth</li>
+        <li>Avoid soaking or machine washing</li>
+        <li>Air dry naturally away from direct sunlight</li>
+        <li>Use a vegan leather conditioner to maintain suppleness</li>
+        <li>Store in a cool, dry place when not in use</li>
+      </ul>
+    </div>
+    <div id="jenisb-shipping" class="pd-tab-content">
+      <p>Standard delivery within Peninsular Malaysia takes 3 &#8211; 5 working days. East Malaysia may take 5 &#8211; 8 working days.</p>
+      <ul>
+        <li>Free shipping on orders above RM200</li>
+        <li>Standard: RM8 (Peninsular) / RM15 (East Malaysia)</li>
+        <li>Orders placed before 12 PM dispatched same business day</li>
+      </ul>
+    </div>
+    <div id="jenisb-returns" class="pd-tab-content">
+      <p>We accept returns within 14 days of delivery, provided the item is unworn and in original packaging.</p>
+      <ul>
+        <li>Items marked Final Sale are non-returnable</li>
+        <li>Contact returns@veloura.my to initiate a return</li>
+        <li>Refunds processed within 7 &#8211; 10 business days</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="product-section-gap"></div>
+
+<!-- ═══ PRODUCT 3: HORIZON ═══ -->
+<div class="product-divider" id="jenis-c">
+  <span class="num">03</span>
+  <h2>HORIZON</h2>
+</div>
+<div class="pd-layout">
+  <div class="pd-gallery">
+    <div class="pd-main-image">
+      <img id="jenisc-mainImg" src="images/horizon2.jpg" alt="Horizon Sneakers" />
+      <button class="pd-gallery-nav prev" onclick="changeSlide('jenisc',-1)">&#8249;</button>
+      <button class="pd-gallery-nav next" onclick="changeSlide('jenisc',1)">&#8250;</button>
+    </div>
+    <div class="pd-thumbnails">
+      <img class="pd-thumb active" src="images/horizon2.jpg" alt="Horizon - White" onclick="setThumb('jenisc',this,'images/horizon2.jpg')" />
+      <img class="pd-thumb" src="images/horizon1.jpg" alt="Horizon - Brown" onclick="setThumb('jenisc',this,'images/horizon1.jpg')" />
+    </div>
+  </div>
+  <div class="pd-info">
+    <div class="pd-category-label">SNEAKERS / VELOURA</div>
+    <span class="pd-badge">LIMITED</span>
+    <h1 class="pd-title">VELOURA SNEAKERS &#8212; HORIZON</h1>
+    <div class="pd-price">RM150.00</div>
+    <div class="pd-divider"></div>
+    <div class="pd-option-label">Colour &#160;<span id="jenisc-colourName">White</span></div>
+    <div class="pd-colours">
+      <button class="pd-colour-btn active" style="background:#F5F5F5; border: 1px solid #ccc;" title="White" onclick="selectColour('jenisc',this,'White','images/horizon2.jpg')"></button>
+      <button class="pd-colour-btn" style="background:#6B3A2A;" title="Brown" onclick="selectColour('jenisc',this,'Brown','images/horizon1.jpg')"></button>
+    </div>
+    <div class="pd-option-label" style="margin-top:4px;">Size (EU)</div>
+    <div class="pd-sizes">
+      <button class="pd-size-btn unavailable" onclick="return false;">36</button>
+      <button class="pd-size-btn" onclick="selectSize(this)">37</button>
+      <button class="pd-size-btn active" onclick="selectSize(this)">38</button>
+      <button class="pd-size-btn" onclick="selectSize(this)">39</button>
+      <button class="pd-size-btn unavailable" onclick="return false;">40</button>
+    </div>
+    <div class="pd-cta-group">
+      <button class="pd-btn-cart" onclick="addToCart(this)">ADD TO CART</button>
+      <button class="pd-btn-wishlist">&#9825; &#160;ADD TO WISHLIST</button>
+    </div>
+    <div class="pd-shipping-note">&#128666; &#160;Free shipping on orders above RM200</div>
+    <div class="pd-divider"></div>
+    <div class="pd-tabs">
+      <button class="pd-tab-btn active" onclick="switchTab(this,'jenisc-details')">Details</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'jenisc-care')">Info &amp; Care</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'jenisc-shipping')">Shipping</button>
+      <button class="pd-tab-btn" onclick="switchTab(this,'jenisc-returns')">Returns</button>
+    </div>
+    <div id="jenisc-details" class="pd-tab-content active">
+      <p>Horizon is the pinnacle of Veloura&#8217;s sneaker collection &#8212; a limited-run silhouette with heritage-inspired detailing and an earthy colour palette that complements any wardrobe.</p>
+      <p>With its hand-finished leather and visible welt construction, Horizon is built to last and designed to be noticed.</p>
+      <ul>
+        <li>Hand-finished vegan leather upper</li>
+        <li>Visible welt construction detail</li>
+        <li>Crepe-effect rubber sole</li>
+        <li>Padded footbed for all-day support</li>
+        <li>Available in White and Brown</li>
+      </ul>
+    </div>
+    <div id="jenisc-care" class="pd-tab-content">
+      <ul>
+        <li>Wipe clean with a soft damp cloth</li>
+        <li>Avoid soaking or machine washing</li>
+        <li>Air dry naturally away from direct sunlight</li>
+        <li>Use a vegan leather conditioner to maintain suppleness</li>
+        <li>Store in a cool, dry place when not in use</li>
+      </ul>
+    </div>
+    <div id="jenisc-shipping" class="pd-tab-content">
+      <p>Standard delivery within Peninsular Malaysia takes 3 &#8211; 5 working days. East Malaysia may take 5 &#8211; 8 working days.</p>
+      <ul>
+        <li>Free shipping on orders above RM200</li>
+        <li>Standard: RM8 (Peninsular) / RM15 (East Malaysia)</li>
+        <li>Orders placed before 12 PM dispatched same business day</li>
+      </ul>
+    </div>
+    <div id="jenisc-returns" class="pd-tab-content">
+      <p>We accept returns within 14 days of delivery, provided the item is unworn and in original packaging.</p>
+      <ul>
+        <li>Items marked Final Sale are non-returnable</li>
+        <li>Contact returns@veloura.my to initiate a return</li>
+        <li>Refunds processed within 7 &#8211; 10 business days</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover Us</a>
+        <a href="product.html">Product</a>
+        <a href="promotions.html">Promotion</a>
+        <a href="mix-match.html">Mix &amp; Match</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="footer-col">
+        <h4>CUSTOMER SERVICE</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+        <h4>ABOUT</h4>
+        <a href="discover.html#story">Our Story</a>
+        <a href="group.html">Our Team</a>
+    </div>
+    <div class="footer-col">
+        <h4>FOLLOW US</h4>
+        <a href="https://www.instagram.com/veloura_0fficixal?igsh=MXNzbzZ3d2x5OW8zOQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@veloura_0fficixal?_r=1&amp;_t=ZS-97FjYYXjdno" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://youtube.com/@veloureofficial-s3d?si=jYcmh6d1OnVxv0ld" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+    <div class="footer-col">
+        <h4>OPERATION HOURS</h4>
+        <p>Monday &#8211; Friday: 9:00 AM &#8211; 12:30 AM</p>
+        <p>Saturday &#8211; Sunday: 10:00 AM &#8211; 1:00 AM</p>
+        <p>Public Holidays: 11:00 AM &#8211; 8:00 PM</p>
+        <p id="storeStatus" class="store-status">Checking status...</p>
+    </div>
+</footer>
+
+<script type="text/javascript">
+  var thumbState = { jenisa: 0, jenisb: 0, jenisc: 0 };
+
+  function setThumb(product, el, src) {
+    var wrap = el.parentNode;
+    var thumbs = wrap.getElementsByTagName('img');
+    for (var i = 0; i < thumbs.length; i++) {
+      thumbs[i].className = 'pd-thumb';
+    }
+    el.className = 'pd-thumb active';
+    document.getElementById(product + '-mainImg').src = src;
+    var arr = Array.prototype.slice.call(thumbs);
+    thumbState[product] = arr.indexOf(el);
+  }
+
+  function changeSlide(product, dir) {
+    var mainImg = document.getElementById(product + '-mainImg');
+    var wrap = mainImg.parentNode.parentNode.getElementsByClassName('pd-thumbnails')[0];
+    var thumbs = Array.prototype.slice.call(wrap.getElementsByTagName('img'));
+    thumbState[product] = (thumbState[product] + dir + thumbs.length) % thumbs.length;
+    setThumb(product, thumbs[thumbState[product]], thumbs[thumbState[product]].src);
+  }
+
+  function selectColour(product, btn, name, imgSrc) {
+    var siblings = btn.parentNode.getElementsByTagName('button');
+    for (var i = 0; i < siblings.length; i++) {
+      siblings[i].className = 'pd-colour-btn';
+    }
+    btn.className = 'pd-colour-btn active';
+    document.getElementById(product + '-colourName').textContent = name;
+    document.getElementById(product + '-mainImg').src = imgSrc;
+  }
+
+  function selectSize(btn) {
+    var siblings = btn.parentNode.getElementsByTagName('button');
+    for (var i = 0; i < siblings.length; i++) {
+      if (siblings[i].className.indexOf('unavailable') === -1) {
+        siblings[i].className = 'pd-size-btn';
+      }
+    }
+    btn.className = 'pd-size-btn active';
+  }
+
+  function switchTab(btn, tabId) {
+    var infoPanel = btn.parentNode.parentNode;
+    var tabBtns = infoPanel.getElementsByClassName('pd-tab-btn');
+    var tabContents = infoPanel.getElementsByClassName('pd-tab-content');
+    for (var i = 0; i < tabBtns.length; i++) { tabBtns[i].className = 'pd-tab-btn'; }
+    for (var j = 0; j < tabContents.length; j++) { tabContents[j].className = 'pd-tab-content'; }
+    btn.className = 'pd-tab-btn active';
+    document.getElementById(tabId).className = 'pd-tab-content active';
+  }
+
+  function getCart() {
+    try { return JSON.parse(localStorage.getItem('veloura_cart')) || []; } catch(e) { return []; }
+  }
+
+  function saveCart(cart) {
+    localStorage.setItem('veloura_cart', JSON.stringify(cart));
+  }
+
+  function updateCartCount() {
+    var cart = getCart();
+    var total = cart.reduce(function(sum, item) { return sum + item.qty; }, 0);
+    var countEl = document.getElementById('navCartCount');
+    if (countEl) countEl.textContent = total;
+  }
+
+  function addToCart(btn) {
+    var infoDiv = btn.closest('.pd-info');
+    var productName = infoDiv.querySelector('.pd-title').textContent.trim();
+    var priceText = infoDiv.querySelector('.pd-price').textContent.trim();
+    var price = parseFloat(priceText.replace('RM', '').replace(',', ''));
+    var selectedColour = infoDiv.querySelector('[id$="-colourName"]').textContent.trim();
+    var selectedSize = infoDiv.querySelector('.pd-size-btn.active');
+    var size = selectedSize ? selectedSize.textContent.trim() : '38';
+    var image = btn.closest('.pd-layout').querySelector('.pd-main-image img').src;
+
+    var cart = getCart();
+    var existing = cart.find(function(item) {
+      return item.name === productName && item.colour === selectedColour && item.size === size;
+    });
+
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ name: productName, price: price, colour: selectedColour, size: size, image: image, qty: 1 });
+    }
+
+    saveCart(cart);
+    updateCartCount();
+
+    var original = btn.textContent;
+    btn.textContent = '\u2713 ADDED TO CART';
+    btn.style.background = '#3a6b3a';
+    setTimeout(function() { btn.textContent = original; btn.style.background = ''; }, 2000);
+  }
+
+  updateCartCount();
+</script>
+
+</body>
+</html>
